@@ -1,0 +1,78 @@
+{
+  "game": "doppelblock",
+  "rules": {
+    "objective": "Fill the grid with two blockers and each digit 1 through N-2 once in every row and column.",
+    "rules": [
+      "Every row and column contains exactly two blockers.",
+      "Every row and column contains each digit from 1 through N-2 exactly once.",
+      "Each outside clue is the sum of digits strictly between that line's blockers.",
+      "A missing outside clue imposes no sum; a visible zero requires adjacent blockers."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "cell_single",
+      "title": "Cell Single",
+      "summary": "Place the only blocker-or-digit symbol left in one cell.",
+      "when": "Every other symbol has been removed from an undecided cell's domain.",
+      "why": "Every cell must contain one legal symbol. If exactly one remains, that symbol is forced.",
+      "in_this_case": "At r1c1, earlier row and column deductions have left only digit 3. The cell is therefore filled with 3.",
+      "images": true
+    },
+    {
+      "technique_id": "line_symbol_quota",
+      "title": "Line Symbol Quota",
+      "summary": "Use two blocker slots and one slot for each digit in every line.",
+      "when": "A row or column has filled a symbol's quota, or exactly enough supporting cells remain to fill it.",
+      "why": "Each line contains exactly two blockers and one of each digit, so no extra occurrence is possible and every remaining required occurrence must occupy a supporting cell.",
+      "in_this_case": "Row 2 already has its two blockers at r2c1 and r2c3. The blocker candidate at r2c5 is an extra occurrence, so it is removed.",
+      "images": true
+    },
+    {
+      "technique_id": "clue_interval_consensus",
+      "title": "Clue Interval Consensus",
+      "summary": "Compare every blocker pair that can realize one outside sum.",
+      "when": "All currently feasible blocker intervals for a clue agree that one cell is, or is not, a blocker.",
+      "why": "The actual blockers must form one of the feasible intervals. A blocker status shared by every interval is therefore forced.",
+      "in_this_case": "Column 2 has clue 6. Under the initial domains its only feasible blocker interval uses r1c2 and r5c2, so r1c2 is a blocker.",
+      "images": true
+    },
+    {
+      "technique_id": "line_pattern_consensus",
+      "title": "Line Pattern Consensus",
+      "summary": "Remove a symbol absent from every complete pattern for one line.",
+      "when": "A row or column's feasible complete blocker-and-digit assignments all exclude the same target symbol.",
+      "why": "The completed line must equal one feasible pattern. A symbol with no support at the target position cannot be the answer there.",
+      "in_this_case": "Row 1 has clue 3 and only two complete patterns remain. Both put digit 3 at r1c1, so candidate 1 has no line-pattern support there.",
+      "images": true
+    },
+    {
+      "technique_id": "digit_matching_consensus",
+      "title": "Digit Matching Consensus",
+      "summary": "Keep only digit placements belonging to a row-column perfect matching.",
+      "when": "For one digit, a candidate cell belongs to no perfect matching that places the digit once in every row and column.",
+      "why": "The final locations of each digit form a perfect row-to-column matching. An edge absent from every such matching cannot be selected.",
+      "in_this_case": "Only four perfect matchings remain for digit 5. None uses r5c1, so candidate 5 is removed from that cell.",
+      "images": true
+    },
+    {
+      "technique_id": "parallel_line_pair_consensus",
+      "title": "Parallel-Line Pair Consensus",
+      "summary": "Compare two line patterns against every crossing line at once.",
+      "when": "A symbol at a target cell appears in no pair of patterns for two rows or two columns that leaves every crossing line feasible.",
+      "why": "The two completed parallel lines must be one jointly feasible pair. A target symbol unsupported by every surviving pair is impossible.",
+      "in_this_case": "Rows 1 and 7 have 167 jointly feasible pattern pairs after their seven crossing columns are checked. None makes r1c2 a blocker, so its blocker candidate is removed and the hollow non-block cue appears.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 130
+    },
+    {
+      "id": 1,
+      "frames": 131
+    }
+  ]
+}

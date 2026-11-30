@@ -1,0 +1,101 @@
+{
+  "game": "nonogram",
+  "rules": {
+    "objective": "Shade cells so that every row and column forms exactly the sequence of runs shown by its clues.",
+    "rules": [
+      "Each clue number gives the length of one consecutive run of shaded cells.",
+      "Runs appear in the same order as their clues, from left to right in rows and top to bottom in columns.",
+      "Successive runs are separated by at least one unshaded cell.",
+      "A line with no clues contains no shaded cells."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "exact_fit",
+      "title": "Exact Fit",
+      "summary": "Pack runs immediately when their minimum footprint fills the line.",
+      "when": "A line's run lengths plus their mandatory one-cell separators use exactly every available cell. An empty clue is the zero-run case.",
+      "why": "There is no slack in which any run could slide. The packed run cells must be filled and every mandatory separator must be empty.",
+      "in_this_case": "Row 3 (clues 5) has minimum footprint 5 in its 5-cell segment. The packing therefore fixes r3c1 as filled.",
+      "images": true
+    },
+    {
+      "technique_id": "line_accounting",
+      "title": "Line Accounting",
+      "summary": "Use the line's fixed filled-cell total to finish its unknown cells.",
+      "when": "The visible filled count already equals the clue total, or the visible filled cells plus every unknown cell exactly equal that total.",
+      "why": "Every completed line contains exactly the sum of its clue lengths. Once that quota is met, surplus cells are empty; if every residual cell is needed, each is filled.",
+      "in_this_case": "Row 1 (clues 1) requires 1 filled cells; 1 are visible and 4 remain. Therefore r1c1 is empty.",
+      "images": true
+    },
+    {
+      "technique_id": "completed_run_boundary",
+      "title": "Completed Run Boundary",
+      "summary": "Put an empty mark immediately beyond an edge run of full length.",
+      "when": "A maximal filled segment touches a line edge, matches the corresponding first or last clue run exactly, and has an unknown neighbor.",
+      "why": "Extending the segment would make that named run too long, so the next cell must be the separator after the completed run.",
+      "in_this_case": "In Row 1 (clues 2 1), the filled segment at position 5 completes run 2 at the trailing edge. Its neighbor r1c4 must be empty.",
+      "images": true
+    },
+    {
+      "technique_id": "extreme_overlap",
+      "title": "Extreme Overlap",
+      "summary": "Fill cells covered by the same run at both sliding extremes.",
+      "when": "Before a visible filled segment anchors the line, construct its leftmost and rightmost legal run packings and compare named runs.",
+      "why": "Every legal position of a run lies between its two extremes. A cell covered by that same run at both ends cannot be escaped as it slides.",
+      "in_this_case": "Row 1 (clues 3) has leftmost starts [2] and rightmost starts [3]. The same named run covers r1c3 in both, so fill it.",
+      "images": true
+    },
+    {
+      "technique_id": "run_reachability",
+      "title": "Run Reachability",
+      "summary": "Mark a cell empty when no named run can reach it.",
+      "when": "The minimum and maximum legal start of every clue run place the target outside all resulting cover intervals.",
+      "why": "A filled cell must belong to one clue run. If every run's entire feasible range misses the target, the target cannot be filled.",
+      "in_this_case": "In Row 1 (clues 3), none of the recorded run bounds reaches r1c2. Since no clue run can own it, mark it empty.",
+      "images": true
+    },
+    {
+      "technique_id": "anchored_run",
+      "title": "Anchored Run",
+      "summary": "Extend a visible run forced against an edge or empty boundary.",
+      "when": "A visible filled segment can belong to only one clue run, and a line edge or adjacent empty cell restricts that run's feasible starts.",
+      "why": "The assigned run must cover the visible segment. Cells shared by every remaining anchored placement are therefore filled.",
+      "in_this_case": "In Column 1 (clues 1 2), the visible segment at position 4 is assigned to run 2 and anchored by the preceding empty boundary. Every feasible start [4] covers r5c1, so fill it.",
+      "images": true
+    },
+    {
+      "technique_id": "segment_relation",
+      "title": "Segment Relation",
+      "summary": "Join filled segments that must belong to the same clue run.",
+      "when": "Two visible filled segments have compatible run assignments that force them to share one run, or a one-cell gap must separate distinct runs.",
+      "why": "One contiguous clue run cannot contain an empty hole, while distinct runs require an empty separator. The assignment relation fixes the gap.",
+      "in_this_case": "In Column 1 (clues 4), segments at position 2 and position 4 have a mandatory join. The gap cell r3c1 is therefore filled.",
+      "images": true
+    },
+    {
+      "technique_id": "line_consensus",
+      "title": "Complete Line Consensus",
+      "summary": "Use agreement across every legal completion of one line.",
+      "when": "After the preceding recognition rules stall, construct the complete domain of clue-compatible placements for one row or column.",
+      "why": "The true completed line is in that domain. If every legal placement gives the target the same value, the opposite value is impossible.",
+      "in_this_case": "Column 2 (clues 1 1) has 2 complete legal placements, and every one makes r2c2 empty.",
+      "images": true
+    },
+    {
+      "technique_id": "single_cell_contradiction",
+      "title": "Single-Cell Contradiction",
+      "summary": "Reject one assumed value when line consensus breaks a line.",
+      "when": "The recognition rules are stalled. Temporarily assign one unknown cell, repeatedly apply complete line consensus, and stop at the first impossible line.",
+      "why": "The hypothetical value cannot occur in any solution when it logically forces a row or column with no legal completion. The opposite value is committed; the hypothetical chain is not.",
+      "in_this_case": "Assume r1c1 is empty. After 6 complete-line consensus steps, Column 3 (clues 2) has no legal completion. Mark r1c1 filled instead.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 26
+    }
+  ]
+}

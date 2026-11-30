@@ -1,0 +1,42 @@
+{
+  "game": "tontonbeya",
+  "rules": {
+    "objective": "Place circles, triangles, and squares so every room obeys equal-area connected parts and every same-shape cluster spans exactly two rooms.",
+    "rules": [
+      "Within a room, every used shape occupies the same number of cells.",
+      "Cells of one shape form one orthogonally connected part inside a room.",
+      "Every complete same-shape cluster crosses exactly one room boundary and occupies exactly two rooms.",
+      "Given shapes are fixed."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "room_pattern_consensus",
+      "title": "Room Pattern Consensus",
+      "summary": "Remove a shape absent from every legal pattern of one room.",
+      "when": "A room's surviving cell candidates allow only some equal-area, connected shape patterns, and none of those patterns uses one target candidate.",
+      "why": "Every shape used in a room must occupy the same number of cells and form one connected part. A candidate with no internally legal room pattern cannot be the answer.",
+      "in_this_case": "Room 1 has 1 surviving equal-area connected patterns. None supports the target candidate, so remove circle from r1c3.",
+      "images": true
+    },
+    {
+      "technique_id": "room_partner_consensus",
+      "title": "Room Partner Consensus",
+      "summary": "Use exact one-neighbor support to remove an unsupported shape.",
+      "when": "For one room and symbol, enumerate the focal room pattern and each direct neighbor's touching or non-touching patterns.",
+      "why": "A connected same-shape cluster must occupy exactly two rooms. If the focal room contains that shape, exactly one neighboring room may touch it.",
+      "in_this_case": "For circle in room 2, the supported partner rooms are [5]. Every valid direct room-star alternative agrees to remove triangle from r3c6.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 33
+    },
+    {
+      "id": 1,
+      "frames": 33
+    }
+  ]
+}

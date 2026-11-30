@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dataset explorer</title>
+<link rel="stylesheet" href="../../assets/materials.css">
+<link rel="stylesheet" href="explorer.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side note note--yellow">
+      <div class="side-scroll">
+        <p class="side-count" id="side-count"></p>
+        <nav id="games" aria-label="Games"></nav>
+      </div>
+    </aside>
+
+    <div class="panes">
+      <section class="pane board-pane">
+        <header class="board-head">
+          <div>
+            <h3 id="game-title">—</h3>
+            <p class="sub" id="game-sub"></p>
+          </div>
+          <div class="head-right">
+            <div class="cells" id="instances" role="group" aria-label="Example"></div>
+            <button id="btn-gap" class="toggle" aria-pressed="false"
+              title="Draw the frame with its cells pulled apart">
+              <span class="box" aria-hidden="true"></span>pull cells apart</button>
+          </div>
+        </header>
+        <div class="printwrap">
+          <div class="imgbox" id="imgbox">
+            <div class="imginner" id="imginner">
+              <img id="frame-img" alt="Rendered frame">
+              <div id="decode-cursor" hidden></div>
+              <div id="hover-box" hidden></div>
+            </div>
+          </div>
+        </div>
+        <p class="steplabel" id="step-label">—</p>
+        <div class="transport note note--sky">
+          <div class="buttons">
+            <button id="prev" aria-label="Previous frame">prev</button>
+            <button id="play" class="primary">play</button>
+            <button id="next" aria-label="Next frame">next</button>
+          </div>
+          <div class="timeline" id="timeline" tabindex="0" role="group"
+            aria-label="Frame timeline; use the arrow keys to move"></div>
+        </div>
+      </section>
+
+      <section class="pane tabs-pane note note--lime">
+        <nav class="tabs" role="tablist">
+          <button data-tab="state" class="active" role="tab" aria-selected="true">board state</button>
+          <button data-tab="rules" role="tab" aria-selected="false">rules</button>
+          <button data-tab="heur" role="tab" aria-selected="false">techniques</button>
+        </nav>
+        <div class="tabpane" id="tab-state" role="tabpanel">
+          <div class="logical" id="logical"></div>
+          <p class="empty" id="logical-note" hidden>This game's state is not a
+          grid of cells (it records structures such as bridges), so it cannot
+          be shown cell by cell.</p>
+          <div class="row">
+            <button id="btn-decode" class="textbtn">read this frame</button>
+            <span class="hint" id="decode-progress"></span>
+          </div>
+          <p class="hint">The board state read back from this frame, with
+          given clues in ink and the solver's additions in pencil.</p>
+        </div>
+        <div class="tabpane" id="tab-rules" role="tabpanel" hidden>
+          <p class="goal" id="rules-objective"></p>
+          <ol class="rules" id="rules-list"></ol>
+          <div class="pair example" id="rules-example">
+            <figure><div class="sheet"><img id="ex-given" alt="The given position of this solve"></div>
+              <figcaption>given</figcaption></figure>
+            <figure><div class="sheet"><img id="ex-solved" alt="The last frame of this solve"></div>
+              <figcaption>last frame</figcaption></figure>
+          </div>
+        </div>
+        <div class="tabpane" id="tab-heur" role="tabpanel" hidden>
+          <div class="legend" id="tech-chips"></div>
+          <div class="prose" id="tech-prose"></div>
+          <div class="pair" id="tech-pair">
+            <figure><div class="sheet"><img id="tech-before" alt="Board before the deduction"></div>
+              <figcaption>before</figcaption></figure>
+            <figure><div class="sheet"><img id="tech-after" alt="Board after the deduction"></div>
+              <figcaption>after</figcaption></figure>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script type="module" src="explorer.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+  "game": "aqre",
+  "rules": {
+    "objective": "Shade cells to make one connected black area, respecting room counts and short color runs.",
+    "rules": [
+      "All black cells form one nonempty area connected through shared edges.",
+      "A numbered room contains exactly that many black cells. Unnumbered rooms have no count constraint.",
+      "A cell containing a number may be black or white.",
+      "Every four consecutive cells in a row or column contain both colors, even across room borders.",
+      "White cells need not be connected. Black 2\u00d72 blocks are allowed."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "aqre.room_quota",
+      "title": "Complete a room count",
+      "summary": "Use an exact room count to decide its remaining cells.",
+      "when": "Use a numbered room when its black count is already full, or every undecided cell is needed to reach the number.",
+      "why": "The room must contain exactly its stated number of black cells. A full count excludes further shading; if every remaining cell is needed, all must be black.",
+      "in_this_case": "The three-cell room r1c1\u2013r3c1 needs two black cells. The four-cell rule has already proved r3c1 white. Both remaining cells, r1c1 and r2c1, are therefore needed to reach the count. Shade r1c1.",
+      "images": true
+    },
+    {
+      "technique_id": "aqre.four_cell_completion",
+      "title": "Prevent four of one color",
+      "summary": "Decide a cell to avoid a run of four black or four white cells.",
+      "when": "Look at four consecutive cells in one row or column, even across room borders. Three are proved to have the same color and one is undecided.",
+      "why": "Four consecutive cells cannot all have the same color, so the remaining cell must have the opposite color.",
+      "in_this_case": "In column 3, r1c3, r2c3 and r3c3 are already black. Making r4c3 black would create four consecutive black cells. Mark r4c3 white.",
+      "images": true
+    },
+    {
+      "technique_id": "aqre.black_bridge",
+      "title": "Keep black cells connected",
+      "summary": "Shade the only possible connection between known black cells.",
+      "when": "Two known black cells can connect through black or undecided cells only through a particular undecided cell.",
+      "why": "All black cells must be connected through shared edges. A cell used by every possible path between the two witnesses must be black.",
+      "in_this_case": "The black cell r1c1 has a white neighbor at r1c2 and board edges above and to the left. Its only remaining way to join the other black cells, including r1c3, is through r2c1. Shade r2c1.",
+      "images": true
+    },
+    {
+      "technique_id": "aqre.unreachable_white",
+      "title": "Exclude disconnected space",
+      "summary": "Mark an area white when it cannot join the existing black area.",
+      "when": "Some black cell is already known, and an undecided area is separated from it by proved-white cells and the board edge.",
+      "why": "No cell in that area can join the existing black area through shared edges. Every cell in the separated area must therefore be white.",
+      "in_this_case": "The top-right cell r1c5 has only two edge neighbors: r1c4 and r2c5. Both are proved white, so r1c5 cannot connect to the existing black area containing r1c1. Mark r1c5 white.",
+      "images": true
+    },
+    {
+      "technique_id": "aqre.room_pattern_support",
+      "title": "Compare a room\u2019s possible patterns",
+      "summary": "Use the color shared by every remaining immediate pattern of one room.",
+      "when": "Compare the possible color patterns of one small numbered room, using its count and the four-cell runs that meet it.",
+      "why": "Keep every immediate pattern that respects the room count and avoids four decided cells of one color. Outside undecided cells stay unresolved. Any cell with the same color in all remaining patterns has that color.",
+      "in_this_case": "The three-cell room r2c5, r3c4, r3c5 needs two black cells. Since r3c2 and r3c3 are black, r3c4 and r3c5 cannot both be black: that would make four in row 3. The two remaining patterns use r2c5 with either r3c4 or r3c5. Both include r2c5, so shade it.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 26
+    },
+    {
+      "id": 1,
+      "frames": 26
+    }
+  ]
+}

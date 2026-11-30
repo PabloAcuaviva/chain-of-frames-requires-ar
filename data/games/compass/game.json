@@ -1,0 +1,48 @@
+{
+  "game": "compass",
+  "rules": {
+    "objective": "Draw cell-edge boundaries so every connected region contains exactly one compass and satisfies its visible directional counts.",
+    "rules": [
+      "Every cell belongs to one orthogonally connected region.",
+      "Every region contains exactly one compass clue.",
+      "A north, east, south, or west number counts all cells of that region strictly in that direction from the compass.",
+      "A diagonal cell contributes to both applicable directional counts.",
+      "A blank compass sector imposes no count constraint."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "local_owner_consensus",
+      "title": "Local Owner Consensus",
+      "summary": "Compare the possible compasses on the two sides of an edge.",
+      "when": "For an unknown edge, recompute the possible compass owners of its two proved-open components. Draw a boundary if the owner sets are disjoint; mark the edge open if both sets contain the same single compass.",
+      "why": "A region contains exactly one compass. Components with no common possible compass cannot join, while two components forced to the same compass must remain in that one connected region.",
+      "in_this_case": "At r1c2\u2013r2c2, the endpoint owner sets {r1c2} and {r2c2} do not overlap, so draw a boundary.",
+      "images": true
+    },
+    {
+      "technique_id": "directional_capacity_consensus",
+      "title": "Directional Capacity Consensus",
+      "summary": "Use an exact directional lower or upper capacity.",
+      "when": "For one visible compass sector, compare its clue with the cells already forced into the region and the maximum contribution of all still-possible components. Equality with the lower bound excludes the remaining positive contributors; equality with the upper bound requires them. Apply the resulting owner fact to an adjacent edge.",
+      "why": "The sector count is exact. Once proved cells already fill the quota, nothing else in that direction may join; when every possible cell is needed to reach the quota, each contributing component must join.",
+      "in_this_case": "At compass r1c2, the east clue 3 equals its upper capacity in 0..3. This decides r1c2\u2013r1c3: mark it open.",
+      "images": true
+    },
+    {
+      "technique_id": "owner_connectivity_bridge",
+      "title": "Owner Connectivity Bridge",
+      "summary": "Keep the only route from a compass to a component it must own.",
+      "when": "In one compass's possible-owner graph, find a component whose only possible owner is that compass. If one unknown edge is the sole crossing of a cut between them, mark that edge open.",
+      "why": "Every compass region must be connected. Closing the sole crossing would permanently separate a component already forced to that compass, so the crossing must remain inside the region.",
+      "in_this_case": "Compass r3c2 must own component {r4c4}, and r3c4\u2013r4c4 is the only possible crossing of the separating cut, so mark it open.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 25
+    }
+  ]
+}

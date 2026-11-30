@@ -1,0 +1,52 @@
+{
+  "game": "double_choco",
+  "rules": {
+    "objective": "Divide the grid into regions, each made of matching white and gray halves.",
+    "rules": [
+      "Every cell belongs to exactly one region. Draw borders between different regions.",
+      "Each region contains one connected white half and one connected gray half. Cells connect through shared sides.",
+      "The two halves have identical shapes. Rotation and reflection are allowed.",
+      "A number n means n cells in each half, so the whole region has 2n cells.",
+      "A region may contain no numbers, one number, or several equal numbers. Different numbers cannot share a region."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "clue_size",
+      "title": "Clue size",
+      "summary": "Use the printed half size to count cells, join forced cells, or separate incompatible groups.",
+      "when": "A numbered group has too many cells if joined to its neighbor, two touching groups have different numbers, or only the required number of cells remain reachable in one color.",
+      "why": "A clue n fixes exactly n cells in each color half. A group cannot exceed that count or contain a different size clue. If exactly n cells remain reachable in a color, every one is needed.",
+      "in_this_case": "The 2 at r1c1 needs two gray cells. Its gray component consists only of r1c1 and r2c1: the frame and neighboring white cells prevent any further gray extension. Join r1c1 to r2c1. The blue connector records this fact; the native boundary answer is unchanged.",
+      "images": true
+    },
+    {
+      "technique_id": "required_connection",
+      "title": "Required connection",
+      "summary": "Keep the connection that a half needs to reach its size or the other color.",
+      "when": "A same-color link is the only route needed to reach a clue quota, reconnect cells already known to share a half, or reach the opposite color. A whole color component with only one opposite-color neighbor also has forced connections.",
+      "why": "Each half must be connected and have its required size, and every region must contain both colors. A structural cut that prevents one of those requirements cannot be a border. A single opposite-color access cell cannot belong to several separate regions.",
+      "in_this_case": "The white 2 at r2c3 needs a second white cell. Its upper, left, and right neighbors are gray, so the only same-color route leaves downward through r3c3. Join r2c3 to r3c3. This supplies the two white cells required by the clue.",
+      "images": true
+    },
+    {
+      "technique_id": "congruent_mate_support",
+      "title": "Matching halves",
+      "summary": "Use the common consequences of every congruent partner for a finished half.",
+      "when": "A connected half has no undecided same-color exit. List all opposite-color copies of that fixed shape that touch it and respect the existing clues, borders, and proved connections, allowing rotations and reflections.",
+      "why": "The finished half must have one of these congruent partners. A join or border shared by every surviving placement is therefore forced. Only the immediate partner placements are compared; no hypothetical moves are propagated elsewhere.",
+      "in_this_case": "The white half r1c1\u2013r2c1 is a finished vertical pair. Its only compatible gray partner is r1c2\u2013r1c3, a horizontal pair obtained by rotation. Join those gray cells, then draw the borders from r1c3 to r1c4 and from r1c3 to r2c3. The existing connection from r1c1 to r1c2 joins the two halves.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 7
+    },
+    {
+      "id": 1,
+      "frames": 13
+    }
+  ]
+}

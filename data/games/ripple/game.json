@@ -1,0 +1,82 @@
+{
+  "game": "ripple",
+  "rules": {
+    "objective": "Fill every cell so each room contains its complete value range and equal values obey the ripple-distance rule.",
+    "rules": [
+      "A room of n cells contains every integer from 1 through n exactly once.",
+      "Equal values v in one row or column must have coordinate distance greater than v; equivalently at least v cells lie between them.",
+      "Every given digit is fixed."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "room_peer_exclusion",
+      "title": "Room Peer Exclusion",
+      "summary": "Remove a placed value from every other cell in its room.",
+      "when": "A digit is already placed in a room and the same digit remains among an undecided cell's candidates in that room.",
+      "why": "A room of size n contains each value from 1 through n exactly once, so a placed room value cannot appear in a second room cell.",
+      "in_this_case": "Digit 1 is already placed at r1c2 in the same room as r1c3, so remove 1 from r1c3.",
+      "images": true
+    },
+    {
+      "technique_id": "ripple_peer_exclusion",
+      "title": "Ripple Peer Exclusion",
+      "summary": "Remove a placed value from nearby cells on its row or column.",
+      "when": "A placed value v and an undecided cell share a row or column, their coordinate distance is at most v, and v remains a target candidate.",
+      "why": "Equal values v must be more than v cells apart on a row or column. The target is too close to repeat the placed value.",
+      "in_this_case": "The placed 2 at r1c2 and r1c3 share a row at distance 1. That is not greater than 2, so remove the candidate.",
+      "images": true
+    },
+    {
+      "technique_id": "cell_single",
+      "title": "Cell Single",
+      "summary": "Place the only candidate left in a cell.",
+      "when": "Every other value has been removed from an undecided cell.",
+      "why": "Every cell must contain one value in its room's range. After sound eliminations leave one candidate, that candidate is forced.",
+      "in_this_case": "The persistent candidate mask at r3c2 is {1}, so place 1 there.",
+      "images": true
+    },
+    {
+      "technique_id": "room_hidden_single",
+      "title": "Room Hidden Single",
+      "summary": "Place a required room value in its only remaining cell.",
+      "when": "A value required by a room is not placed and appears in the candidate mask of exactly one undecided room cell.",
+      "why": "The room must contain the value exactly once. If only one room cell can still take it, that cell must contain it.",
+      "in_this_case": "Within room 2, r2c4 is the only remaining support for 2, so place it.",
+      "images": true
+    },
+    {
+      "technique_id": "room_naked_pair",
+      "title": "Room Naked Pair",
+      "summary": "Reserve two values for two room cells and remove them elsewhere.",
+      "when": "Two undecided cells in one room have a combined candidate set of exactly two values.",
+      "why": "Those two cells must consume the two values in some order, so no other cell in the room can use either reserved value.",
+      "in_this_case": "Cells r4c3, r4c4 reserve values [1, 4] in their room. Remove 1 from the other room cell r4c5.",
+      "images": true
+    },
+    {
+      "technique_id": "room_hidden_pair",
+      "title": "Room Hidden Pair",
+      "summary": "Keep two room values only in their two shared support cells.",
+      "when": "Two unplaced room values each occur in exactly the same two candidate cells, which may also contain other candidates.",
+      "why": "Both required values must occupy those two support cells, so the cells cannot contain any value outside the pair.",
+      "in_this_case": "Values [3, 4] can occur only at r5c2, r5c4 in the room. Remove outside value 1 from r5c2.",
+      "images": true
+    },
+    {
+      "technique_id": "room_ripple_locked_support",
+      "title": "Room Ripple-Locked Support",
+      "summary": "Use aligned room supports to exclude that value nearby.",
+      "when": "Every remaining support for room value v lies on one row or column, and an external candidate v is within distance v of every support.",
+      "why": "One support must eventually contain v. Whichever support is chosen, the external target would be too close to repeat v, so v is impossible there.",
+      "in_this_case": "Every room support for 3 lies at r5c2, r5c4 on one row. r5c3 is within ripple distance of every support, so remove 3 there.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 123
+    }
+  ]
+}

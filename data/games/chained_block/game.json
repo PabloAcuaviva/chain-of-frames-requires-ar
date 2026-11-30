@@ -1,0 +1,61 @@
+{
+  "game": "chained_block",
+  "rules": {
+    "objective": "Shade cells to form clue-owned blocks joined into diagonal chains with no repeated shape.",
+    "rules": [
+      "Cells joined through shared edges form one shaded block.",
+      "Every block contains exactly one given. A number is the block's area; ? leaves its area unspecified.",
+      "Blocks touching at a corner form a chain, and every block must have at least one chain partner.",
+      "Within one whole chain, no two blocks may have the same shape after translation, rotation, or reflection.",
+      "Gray center dots are reasoning cues for proved-unshaded cells; blank cells remain undecided."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "clue_block_separation",
+      "title": "Keep clue blocks separate",
+      "summary": "Keep two clue-bearing blocks from merging.",
+      "when": "Inspect an undecided cell touching two shaded blocks that already contain clues.",
+      "why": "Every block contains exactly one clue. Shading the shared cell would merge both clue blocks, so the cell must stay unshaded.",
+      "in_this_case": "r1c6 touches 2 different clue-bearing blocks. Shading it would merge their clues into one block. Mark r1c6 unshaded.",
+      "images": true
+    },
+    {
+      "technique_id": "numeric_block_support",
+      "title": "Complete the numbered block",
+      "summary": "Use the cells shared by every fitting numbered block.",
+      "when": "List the connected placements of the numbered block that fit its remaining area and the current marks.",
+      "why": "A cell used by every placement is shaded. A boundary cell used by none must stay unshaded.",
+      "in_this_case": "The 2 immediate placements of the size-4 block at r6c2 all contain r6c3. Shade r6c3.",
+      "images": true
+    },
+    {
+      "technique_id": "chain_partner_support",
+      "title": "Make a diagonal chain contact",
+      "summary": "Take a completed block's sole remaining chain contact.",
+      "when": "A completed block has no current diagonal partner and only one undecided diagonal contact remains.",
+      "why": "Every block belongs to a chain of at least two blocks, so the sole remaining contact must be shaded.",
+      "in_this_case": "The completed block at r1c3 still needs a diagonal chain partner. Its only remaining contact is r2c4. Shade r2c4.",
+      "images": true
+    },
+    {
+      "technique_id": "shape_conflict_support",
+      "title": "Avoid a repeated chain shape",
+      "summary": "Reject placements that repeat a completed chain shape.",
+      "when": "Discard numbered-block placements that would repeat the D4 shape of a completed block in the same diagonal chain.",
+      "why": "The surviving placements decide any cell on which they all agree.",
+      "in_this_case": "For the size-2 block at r4c3, the chain-shape rule removes 1 of 2 placements. The survivors agree on r4c4. Mark r4c4 unshaded.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 19
+    },
+    {
+      "id": 1,
+      "frames": 21
+    }
+  ]
+}

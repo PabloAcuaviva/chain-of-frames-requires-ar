@@ -1,0 +1,79 @@
+@font-face {
+  font-family: "DejaVu Sans Mono";
+  src: local("DejaVu Sans Mono"), url("../../assets/fonts/DejaVuSansMono.ttf") format("truetype");
+  font-weight: 400; font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #000; --pencil: #4a4a4a; --sheet: #fdfdfb;
+  --grid: rgb(150 180 212 / 0.55);
+  --serif: Charter, "Bitstream Charter", "Charis SIL", Georgia, serif;
+  --mono: "DejaVu Sans Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { background: transparent; overflow-x: hidden; }
+body { margin: 0; padding: 1.2rem 0.7rem 1.4rem; font-family: var(--serif); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.graph {
+  position: relative; background: var(--sheet);
+  padding: 1.1rem 1.3rem 1.2rem;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.14), 0 12px 18px -12px rgb(0 0 0 / 0.42);
+  transform: rotate(-0.35deg);
+}
+.tape--l { left: 7%; top: -11px; transform: rotate(-3deg); }
+.tape--r { right: 7%; top: -11px; transform: rotate(2.5deg); }
+
+.controls { display: flex; align-items: center; gap: 0.6rem 0.9rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+.ctl-label { font-family: var(--mono); font-size: 0.76rem; color: var(--pencil); }
+.ctl-label i { font-family: var(--serif); font-size: 0.95rem; }
+.cells { display: flex; gap: 0.3rem; }
+.cells button {
+  font-family: var(--mono); font-size: 0.78rem; min-width: 1.9rem; height: 1.7rem;
+  border: 1px solid var(--pencil); background: transparent; color: var(--pencil); padding: 0 0.3rem;
+}
+.cells button:hover { border-color: var(--ink); color: var(--ink); }
+.cells button.active { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
+.textbtn {
+  font-family: var(--mono); font-size: 0.76rem; padding: 0.3rem 0.7rem;
+  border: 1px solid var(--ink); background: transparent; min-width: 4rem;
+}
+.textbtn:hover { background: rgb(0 0 0 / 0.05); }
+.clock { font-family: var(--mono); font-size: 0.76rem; color: var(--pencil); }
+
+.band { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.9rem; align-items: start; margin-bottom: 0.7rem; }
+.blabel { padding-top: 0.15rem; }
+.blabel b { display: block; font-size: 0.98rem; font-weight: 700; }
+.blabel span { display: block; font-family: var(--mono); font-size: 0.72rem; color: var(--pencil); margin-top: 0.2rem; line-height: 1.4; }
+.band svg { width: 100%; height: auto; display: block; overflow: visible; }
+.axisband { margin-bottom: 0.4rem; }
+
+svg .gridline { stroke: var(--grid); stroke-width: 0.6; }
+svg .done { fill: var(--ink); }
+svg .read { fill: var(--ink); }
+svg .rowlabel { font-family: var(--mono); font-size: 6.4px; fill: var(--pencil); }
+svg .given { fill: none; stroke: var(--ink); stroke-width: 1.1; }
+svg .tick { stroke: var(--pencil); stroke-width: 0.7; }
+svg .ticklabel { font-family: var(--mono); font-size: 6.4px; fill: var(--pencil); text-anchor: middle; }
+svg .axistitle { font-family: var(--mono); font-size: 6.4px; fill: var(--pencil); }
+svg .cursor { stroke: var(--ink); stroke-width: 1.2; }
+
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin: 0.6rem 0 0; padding: 0; font-size: 0.88rem; color: var(--pencil); }
+.legend li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.sw { width: 0.8rem; height: 0.8rem; flex: none; box-shadow: inset 0 0 0 1px var(--grid); }
+.sw--joint { background: repeating-linear-gradient(135deg, rgb(61 100 179 / 0.8) 0 1.3px, transparent 1.3px 3.4px); }
+.sw--ar { background: repeating-linear-gradient(135deg, rgb(198 90 46 / 0.8) 0 1.3px, transparent 1.3px 3.4px); margin-left: -0.3rem; }
+.sw--done { background: var(--ink); }
+.sw--read { background: radial-gradient(circle, var(--ink) 0 22%, transparent 25%); }
+
+@media (max-width: 640px) {
+  .graph { padding: 1rem 0.8rem 1rem; }
+  .band { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+  .blabel b, .blabel span { display: inline; }
+  .blabel span { margin-left: 0.5rem; }
+  .axisband .blabel { display: none; }
+  svg .rowlabel { font-size: 7.6px; }
+  svg .ticklabel, svg .axistitle { font-size: 8.4px; }
+}

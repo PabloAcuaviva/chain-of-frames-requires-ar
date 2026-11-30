@@ -1,0 +1,52 @@
+{
+  "game": "sashigane",
+  "rules": {
+    "objective": "Partition the entire grid into one-cell-wide L regions that satisfy every circle, number, and arrow.",
+    "rules": [
+      "Every cell belongs to exactly one one-cell-wide L with one bend and two nonempty perpendicular arms.",
+      "A circle marks the bend of its region.",
+      "A number inside a circle gives the total area of that region.",
+      "An arrow is at an arm endpoint and points toward the bend.",
+      "A region may contain zero, one, two, or three marks."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "sole_clue_placement",
+      "title": "Sole Clue Placement",
+      "summary": "Commit an L when one clue has exactly one viable placement.",
+      "when": "Enumerate every L placement containing one clue that respects all clue roles and current open and boundary edges. Apply the technique when exactly one placement remains.",
+      "why": "The clue's final region must be one of its viable placements. If only one survives, every adjacency inside that L is open and every edge around it is a boundary.",
+      "in_this_case": "The arrow:right at r2c2 has one viable L. Its forced edge decisions are: h-edge r2c3 is open, v-edge r2c3 is open.",
+      "images": true
+    },
+    {
+      "technique_id": "clue_placement_consensus",
+      "title": "Clue Placement Consensus",
+      "summary": "Keep edge effects shared by every viable L for one clue.",
+      "when": "A clue has at least two viable L placements. Compare their complete interior and perimeter edge effects and decide each still-unknown edge assigned the same status by all placements.",
+      "why": "The clue's final region must be one of the enumerated placements. An edge that has the same interior or perimeter role in every alternative therefore has that role in the solution.",
+      "in_this_case": "The circle:4 at r4c3 has 2 viable L placements. Every one agrees on these still-unknown edges: v-edge r4c3 is open, v-edge r4c4 is a boundary.",
+      "images": true
+    },
+    {
+      "technique_id": "cell_cover_consensus",
+      "title": "Cell Cover Consensus",
+      "summary": "Keep edge effects shared by every viable L covering one cell.",
+      "when": "Choose a cell and enumerate every currently viable L placement that could contain it, including unmarked regions. Decide each unknown edge assigned the same status by every covering placement.",
+      "why": "Every cell belongs to exactly one final L region, so its region must be one of the viable covering placements. Their common edge effects cannot depend on which covering L is selected.",
+      "in_this_case": "Cell r4c6 has 2 viable covering L placements. All of them agree that v-edge r4c6 is open.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 18
+    },
+    {
+      "id": 1,
+      "frames": 11
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "game": "kropki",
+  "rules": {
+    "objective": "Fill the square grid as a Latin square while satisfying every marked and unmarked adjacency relation.",
+    "rules": [
+      "For an order-N board, every row and column contains each digit from 1 through N exactly once.",
+      "A white dot joins two consecutive values whose difference is one.",
+      "A black dot joins two values when one is twice the other.",
+      "Because this is full-dot Kropki, an unmarked internal edge forbids both dot relations.",
+      "The pair 1 and 2 satisfies both relations and may use either dot color."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "relation_support",
+      "title": "Relation Support",
+      "summary": "Remove a value with no partner across its Kropki edge.",
+      "when": "For one white, black, or undotted edge, a candidate at one endpoint has no compatible value in the current candidates of the other endpoint.",
+      "why": "The final adjacent digits must satisfy that fixed edge relation. If no remaining neighbor value supports the candidate, it cannot occur.",
+      "in_this_case": "At r2c1, candidate 2 has no absent-edge partner among the current candidates at r3c1, so it is removed.",
+      "images": true
+    },
+    {
+      "technique_id": "latin_peer_exclusion",
+      "title": "Latin Peer Exclusion",
+      "summary": "Remove a placed digit from another cell in its row or column.",
+      "when": "A digit is already placed in a row or column and the same digit remains among an undecided peer's candidates.",
+      "why": "Every row and column contains each digit exactly once, so a placed digit cannot appear in a second cell of that unit.",
+      "in_this_case": "Digit 3 is already placed at r1c1 in the same Latin unit as r4c1; candidate 3 is therefore removed from r4c1.",
+      "images": true
+    },
+    {
+      "technique_id": "cell_single",
+      "title": "Cell Single",
+      "summary": "Place the only candidate left in a cell.",
+      "when": "All but one candidate have been eliminated from an undecided cell.",
+      "why": "Every Kropki cell must contain one digit. Once sound deductions remove every alternative, the remaining candidate is forced.",
+      "in_this_case": "The persistent candidate mask at r1c2 has been reduced to {4}, so 4 is placed there.",
+      "images": true
+    },
+    {
+      "technique_id": "latin_hidden_single",
+      "title": "Latin Hidden Single",
+      "summary": "Place a digit in its only remaining position in a row or column.",
+      "when": "A digit is not yet placed in a row or column and appears in the candidate mask of exactly one undecided cell in that unit.",
+      "why": "The unit must contain the digit exactly once. If only one position can still take it, that position must contain it.",
+      "in_this_case": "In column 2, r4c2 is the only remaining position for digit 3, so that digit is placed.",
+      "images": true
+    },
+    {
+      "technique_id": "latin_hall_subset",
+      "title": "Latin Hall Subset",
+      "summary": "Reserve a pair or triple of digits for the same number of cells.",
+      "when": "Two or three undecided cells in one row or column have a candidate union whose size equals the number of cells.",
+      "why": "Those cells must consume every digit in their equal-sized union, so no other cell of the unit can use one of the reserved digits.",
+      "in_this_case": "Cells r4c3, r5c3 reserve digits [1, 2] in their shared Latin unit. Because r1c3 lies outside those cells, candidate 1 is removed there.",
+      "images": true
+    },
+    {
+      "technique_id": "dot_chain_consensus",
+      "title": "Dot-Chain Consensus",
+      "summary": "Keep only values supported by a whole short path of dots.",
+      "when": "A simple white/black-dot path of three to five cells has been enumerated under current candidates and shared row/column distinctness.",
+      "why": "The final values along the path must be one feasible joint assignment. A candidate absent from every such assignment cannot be the target value.",
+      "in_this_case": "Across dot path r1c3\u2013r2c3\u2013r3c3, all 2 feasible joint assignments exclude 4 at r1c3; the candidate is removed.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 122
+    },
+    {
+      "id": 1,
+      "frames": 122
+    }
+  ]
+}

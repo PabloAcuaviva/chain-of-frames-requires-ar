@@ -1,0 +1,52 @@
+{
+  "game": "kurotto",
+  "rules": {
+    "objective": "Shade cells so each numbered circle counts the stated total of adjacent black components.",
+    "rules": [
+      "Circle cells remain unshaded. An empty circle has no numerical constraint.",
+      "Black cells connect through shared edges, not diagonal contact.",
+      "A number counts all cells in every black component sharing an edge with its circle. Count each component once, even if it touches that circle more than once.",
+      "Different circles may count the same black component. A zero touches no black cell.",
+      "Black components need not connect to one another, and black 2\u00d72 blocks are allowed."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "clue_bounds",
+      "title": "Clue bounds",
+      "summary": "Close a completed count, fill exact available capacity, or extend the sole growth cell.",
+      "when": "Compare a numbered circle's current black total, remaining reachable cells, and immediate growth boundary. Its total is complete, every available cell is needed, or only one cell can extend an incomplete total.",
+      "why": "A completed total cannot grow. If available capacity equals the number, every available cell must be black. If an incomplete total has only one growth cell, that cell must be black before any further component can be reached. Count distinct black components only once.",
+      "in_this_case": "The 1 at r2c1 already touches the black cell r3c1. Shading r4c1 would enlarge that component to two cells. Put a white dot at r4c1.",
+      "images": true
+    },
+    {
+      "technique_id": "merge_overflow",
+      "title": "Merge overflow",
+      "summary": "Keep a connecting cell white when its immediate component merge would exceed a number.",
+      "when": "An undecided cell would join adjacent black components and bring their union into contact with a numbered circle. Together with components already counted there, the mandatory total exceeds the clue.",
+      "why": "All cells in a black component count together. The connecting cell and every joined component would be counted immediately, even before any further growth. A total already above the number cannot be repaired by adding more black cells. Repeated contacts do not duplicate a component.",
+      "in_this_case": "r3c4 is black. Shading r3c3 would form a two-cell component with r3c4, touching the 1 at r4c3. Two exceeds one, so r3c3 must stay white.",
+      "images": true
+    },
+    {
+      "technique_id": "capacity_bottleneck",
+      "title": "Capacity bottleneck",
+      "summary": "Shade a bottleneck needed to reach enough available cells.",
+      "when": "In the current available-cell graph, one undecided cell separates a numbered circle from additional space. The circle's side alone has fewer cells than its number.",
+      "why": "Every counted black cell must connect back to the circle through black cells. If the separating cell stayed white, only the cells on the circle's side could contribute. When that capacity is too small, the bottleneck must be black.",
+      "in_this_case": "The 3 at r4c2 can reach r4c3 on its own side of r3c2. The other available cells\u2014r1c1, r2c1 and r2c2\u2014lie beyond r3c2. One cell cannot satisfy 3, so shade r3c2 to reach the remaining space.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 12
+    },
+    {
+      "id": 1,
+      "frames": 12
+    }
+  ]
+}

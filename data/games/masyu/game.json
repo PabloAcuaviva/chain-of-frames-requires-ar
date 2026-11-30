@@ -1,0 +1,86 @@
+{
+  "game": "masyu",
+  "rules": {
+    "objective": "Draw one simple loop through every black and white pearl.",
+    "rules": [
+      "The loop follows orthogonal connections between cell centers and may not cross, branch, revisit a cell, or leave the board.",
+      "At a white pearl, the loop goes straight through the pearl and turns in at least one of the immediately neighboring cells along that line.",
+      "At a black pearl, the loop turns at the pearl and continues straight through the immediately neighboring cell on each side of the turn."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "cell_shape_consensus",
+      "title": "Cell Shape Consensus",
+      "summary": "Decide an edge shared by every remaining shape of one cell.",
+      "when": "A cell's pearl, boundary, and decided incident edges leave a set of locally admissible blank, straight, or turn shapes.",
+      "why": "The final loop must give the cell one of those shapes. If every surviving shape agrees on an incident edge, that edge is decided.",
+      "in_this_case": "At r2c4, the surviving shapes are horizontal; they all agree to exclude Vr1c4.",
+      "images": true
+    },
+    {
+      "technique_id": "pearl_neighbor_consensus",
+      "title": "Pearl Neighbor Consensus",
+      "summary": "Project one pearl rule through its neighboring cells.",
+      "when": "The admissible center-and-neighbor patterns of one pearl all agree on an unknown edge.",
+      "why": "A black pearl turns with straight neighbors, while a white pearl is straight and turns in at least one adjacent cell. Every valid completion must choose one enumerated pattern.",
+      "in_this_case": "The black pearl at r2c5 has 1 admissible neighbor pattern(s), and all of them draw Hr2c3.",
+      "images": true
+    },
+    {
+      "technique_id": "premature_loop_prevention",
+      "title": "Premature Loop Prevention",
+      "summary": "Do not close a loop while required cells remain outside it.",
+      "when": "Adding one unknown edge would close the current loop component, but another pearl or established loop cell lies outside.",
+      "why": "Masyu has exactly one loop containing every pearl. A closed proper subloop can never reconnect to an outside required cell.",
+      "in_this_case": "Drawing Vr5c3 would close the current path while r2c3 remains outside, so exclude it.",
+      "images": true
+    },
+    {
+      "technique_id": "pearl_chain_consensus",
+      "title": "Pearl Chain Consensus",
+      "summary": "Propagate overlapping pearl domains to a fixed point.",
+      "when": "Repeated support between pearl neighborhoods and shared edges reduces cell-shape domains until an unknown edge has one value.",
+      "why": "Every reduction removes a shape unsupported by an adjacent cell or pearl rule. Any edge value common to all shapes left at the fixed point is unavoidable.",
+      "in_this_case": "After 25 supported domain reductions, the fixed point agrees to exclude Vr3c4.",
+      "images": true
+    },
+    {
+      "technique_id": "bounded_pearl_cluster_consensus",
+      "title": "Bounded Pearl Cluster Consensus",
+      "summary": "Jointly inspect one overlapping cluster of up to three pearls.",
+      "when": "Two or three connected pearl neighborhoods overlap, and every compatible joint assignment agrees on an unknown edge.",
+      "why": "The final loop must realize one compatible assignment for every pearl in the cluster. Agreement across all joint assignments forces the edge without consulting the solution.",
+      "in_this_case": "All 1 joint assignment(s) for pearls r5c2, r5c4, r6c3 agree to exclude Hr4c4.",
+      "images": true
+    },
+    {
+      "technique_id": "loop_cut_pair_consensus",
+      "title": "Loop Cut Pair Consensus",
+      "summary": "Use both edges when they are the only two-way connection.",
+      "when": "Two unknown edges are the entire remaining cut between required loop cells on opposite sides.",
+      "why": "A cycle crosses every region boundary an even number of times. It must connect the required cells across this cut, so with exactly two possible crossings it must use both.",
+      "in_this_case": "Only two possible edges connect required cells r3c1 and r1c4; the loop must cross the cut twice, so draw Hr3c3.",
+      "images": true
+    },
+    {
+      "technique_id": "dead_end_avoidance",
+      "title": "Dead-End Avoidance",
+      "summary": "Reject a continuation whose bounded propagation contradicts a rule.",
+      "when": "Temporarily deciding one possible continuation at a degree-one loop endpoint and applying only lower-profile rules reaches an explicit native or domain contradiction.",
+      "why": "A valid completion cannot contain an assumption that entails a rule violation, so the endpoint edge must take the opposite value.",
+      "in_this_case": "Assume Hr3c3 is excluded. After 6 lower-profile step(s), the branch reaches native checker, so draw Hr3c3.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 40
+    },
+    {
+      "id": 1,
+      "frames": 44
+    }
+  ]
+}

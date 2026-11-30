@@ -1,0 +1,497 @@
+{
+  "games": [
+    {
+      "game": "akari",
+      "instances": 2,
+      "frames": [
+        15,
+        12
+      ],
+      "techniques": 5,
+      "rules": true
+    },
+    {
+      "game": "aqre",
+      "instances": 2,
+      "frames": [
+        26,
+        26
+      ],
+      "techniques": 5,
+      "rules": true
+    },
+    {
+      "game": "aquapelago",
+      "instances": 2,
+      "frames": [
+        41,
+        42
+      ],
+      "techniques": 5,
+      "rules": true
+    },
+    {
+      "game": "araf",
+      "instances": 2,
+      "frames": [
+        13,
+        15
+      ],
+      "techniques": 3,
+      "rules": true
+    },
+    {
+      "game": "barns",
+      "instances": 2,
+      "frames": [
+        22,
+        28
+      ],
+      "techniques": 4,
+      "rules": true
+    },
+    {
+      "game": "castle",
+      "instances": 2,
+      "frames": [
+        39,
+        36
+      ],
+      "techniques": 7,
+      "rules": true
+    },
+    {
+      "game": "chained_block",
+      "instances": 2,
+      "frames": [
+        19,
+        21
+      ],
+      "techniques": 4,
+      "rules": true
+    },
+    {
+      "game": "choco_banana",
+      "instances": 2,
+      "frames": [
+        26,
+        26
+      ],
+      "techniques": 7,
+      "rules": true
+    },
+    {
+      "game": "circlesquare",
+      "instances": 2,
+      "frames": [
+        15,
+        15
+      ],
+      "techniques": 3,
+      "rules": true
+    },
+    {
+      "game": "compass",
+      "instances": 1,
+      "frames": [
+        25
+      ],
+      "techniques": 3,
+      "rules": true
+    },
+    {
+      "game": "country_road",
+      "instances": 2,
+      "frames": [
+        50,
+        57
+      ],
+      "techniques": 6,
+      "rules": true
+    },
+    {
+      "game": "creek",
+      "instances": 2,
+      "frames": [
+        7,
+        7
+      ],
+      "techniques": 3,
+      "rules": true
+    },
+    {
+      "game": "dominion",
+      "instances": 2,
+      "frames": [
+        21,
+        21
+      ],
+      "techniques": 4,
+      "rules": true
+    },
+    {
+      "game": "doppelblock",
+      "instances": 2,
+      "frames": [
+        130,
+        131
+      ],
+      "techniques": 6,
+      "rules": true
+    },
+    {
+      "game": "double_choco",
+      "instances": 2,
+      "frames": [
+        7,
+        13
+      ],
+      "techniques": 3,
+      "rules": true
+    },
+    {
+      "game": "evolmino",
+      "instances": 2,
+      "frames": [
+        11,
+        15
+      ],
+      "techniques": 5,
+      "rules": true
+    },
+    {
+      "game": "fillomino",
+      "instances": 2,
+      "frames": [
+        26,
+        24
+      ],
+      "techniques": 6,
+      "rules": true
+    },
+    {
+      "game": "firefly",
+      "instances": 1,
+      "frames": [
+        57
+      ],
+      "techniques": 3,
+      "rules": true
+    },
+    {
+      "game": "five_cells",
+      "instances": 2,
+      "frames": [
+        30,
+        30
+      ],
+      "techniques": 6,
+      "rules": true
+    },
+    {
+      "game": "geradeweg",
+      "instances": 2,
+      "frames": [
+        39,
+        41
+      ],
+      "techniques": 5,
+      "rules": true
+    },
+    {
+      "game": "guidearrow",
+      "instances": 2,
+      "frames": [
+        27,
+        27
+      ],
+      "techniques": 6,
+      "rules": true
+    },
+    {
+      "game": "hashiwokakero",
+      "instances": 1,
+      "frames": [
+        9
+      ],
+      "techniques": 3,
+      "rules": true
+    },
+    {
+      "game": "heyawake",
+      "instances": 2,
+      "frames": [
+        65,
+        65
+      ],
+      "techniques": 4,
+      "rules": true
+    },
+    {
+      "game": "hitori",
+      "instances": 2,
+      "frames": [
+        32,
+        29
+      ],
+      "techniques": 5,
+      "rules": true
+    },
+    {
+      "game": "kakuro",
+      "instances": 2,
+      "frames": [
+        167,
+        177
+      ],
+      "techniques": 5,
+      "rules": true
+    },
+    {
+      "game": "kropki",
+      "instances": 2,
+      "frames": [
+        122,
+        122
+      ],
+      "techniques": 6,
+      "rules": true
+    },
+    {
+      "game": "kurodoko",
+      "instances": 2,
+      "frames": [
+        21,
+        22
+      ],
+      "techniques": 5,
+      "rules": true
+    },
+    {
+      "game": "kurotto",
+      "instances": 2,
+      "frames": [
+        12,
+        12
+      ],
+      "techniques": 3,
+      "rules": true
+    },
+    {
+      "game": "lits",
+      "instances": 2,
+      "frames": [
+        37,
+        37
+      ],
+      "techniques": 4,
+      "rules": true
+    },
+    {
+      "game": "masyu",
+      "instances": 2,
+      "frames": [
+        40,
+        44
+      ],
+      "techniques": 7,
+      "rules": true
+    },
+    {
+      "game": "nagenawa",
+      "instances": 2,
+      "frames": [
+        32,
+        34
+      ],
+      "techniques": 3,
+      "rules": true
+    },
+    {
+      "game": "nanro",
+      "instances": 2,
+      "frames": [
+        20,
+        19
+      ],
+      "techniques": 5,
+      "rules": true
+    },
+    {
+      "game": "nonogram",
+      "instances": 1,
+      "frames": [
+        26
+      ],
+      "techniques": 9,
+      "rules": true
+    },
+    {
+      "game": "nurikabe",
+      "instances": 2,
+      "frames": [
+        30,
+        32
+      ],
+      "techniques": 9,
+      "rules": true
+    },
+    {
+      "game": "nurimaze",
+      "instances": 2,
+      "frames": [
+        12,
+        12
+      ],
+      "techniques": 5,
+      "rules": true
+    },
+    {
+      "game": "pencils",
+      "instances": 2,
+      "frames": [
+        19,
+        20
+      ],
+      "techniques": 5,
+      "rules": true
+    },
+    {
+      "game": "putteria",
+      "instances": 2,
+      "frames": [
+        18,
+        21
+      ],
+      "techniques": 4,
+      "rules": true
+    },
+    {
+      "game": "ripple",
+      "instances": 1,
+      "frames": [
+        123
+      ],
+      "techniques": 7,
+      "rules": true
+    },
+    {
+      "game": "sashigane",
+      "instances": 2,
+      "frames": [
+        18,
+        11
+      ],
+      "techniques": 3,
+      "rules": true
+    },
+    {
+      "game": "shakashaka",
+      "instances": 1,
+      "frames": [
+        48
+      ],
+      "techniques": 3,
+      "rules": true
+    },
+    {
+      "game": "shikaku",
+      "instances": 2,
+      "frames": [
+        23,
+        26
+      ],
+      "techniques": 3,
+      "rules": true
+    },
+    {
+      "game": "shimaguni",
+      "instances": 2,
+      "frames": [
+        26,
+        26
+      ],
+      "techniques": 6,
+      "rules": true
+    },
+    {
+      "game": "slalom",
+      "instances": 2,
+      "frames": [
+        46,
+        50
+      ],
+      "techniques": 4,
+      "rules": true
+    },
+    {
+      "game": "slitherlink",
+      "instances": 2,
+      "frames": [
+        61,
+        61
+      ],
+      "techniques": 6,
+      "rules": true
+    },
+    {
+      "game": "starbattle",
+      "instances": 1,
+      "frames": [
+        75
+      ],
+      "techniques": 4,
+      "rules": true
+    },
+    {
+      "game": "sudoku",
+      "instances": 2,
+      "frames": [
+        10,
+        10
+      ],
+      "techniques": 5,
+      "rules": true
+    },
+    {
+      "game": "tapa",
+      "instances": 2,
+      "frames": [
+        28,
+        29
+      ],
+      "techniques": 3,
+      "rules": true
+    },
+    {
+      "game": "tontonbeya",
+      "instances": 2,
+      "frames": [
+        33,
+        33
+      ],
+      "techniques": 2,
+      "rules": true
+    },
+    {
+      "game": "yajilin",
+      "instances": 2,
+      "frames": [
+        72,
+        94
+      ],
+      "techniques": 5,
+      "rules": true
+    },
+    {
+      "game": "yinyang",
+      "instances": 2,
+      "frames": [
+        6,
+        6
+      ],
+      "techniques": 4,
+      "rules": true
+    }
+  ]
+}

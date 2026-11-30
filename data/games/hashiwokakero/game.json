@@ -1,0 +1,48 @@
+{
+  "game": "hashiwokakero",
+  "rules": {
+    "objective": "Connect all numbered islands into one network while giving every island exactly its indicated number of bridges.",
+    "rules": [
+      "Bridges run horizontally or vertically between the nearest visible islands and cannot pass through another island.",
+      "A pair of islands may be connected by one or two parallel bridges.",
+      "Bridges may not cross.",
+      "The number on an island equals the total number of bridge lines incident to it.",
+      "All islands must belong to one connected bridge network."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "island_capacity",
+      "title": "Island Capacity",
+      "summary": "Use an island's clue and the capacities of its other corridors.",
+      "when": "For one island and incident target edge, subtract the effective upper capacities of every other incident edge from the clue. Raise the target when this lower bound exceeds its drawn multiplicity; when the drawn degree already equals the clue, exclude an undrawn target instead.",
+      "why": "Every incident bridge multiplicity contributes to the island's fixed degree. Even if every other edge reaches its maximum, the target must supply the remaining quota; once the quota is full, no undrawn edge may contribute.",
+      "in_this_case": "At r1c5, clue 3 minus the other corridors' capacity 2 forces at least 1 bridge unit on r1c3\u2013r1c5.",
+      "images": true
+    },
+    {
+      "technique_id": "premature_component_closure",
+      "title": "Premature Component Closure",
+      "summary": "Exclude a bridge that would seal a finished island component.",
+      "when": "Trial one bridge on an undrawn candidate. The positive component created by that trial is a proper subset of the islands and every island in it exactly meets its clue.",
+      "why": "A clue-satisfied component has no remaining bridge capacity with which to reach an outside island. Hashiwokakero requires one connected network, so the trial bridge must be absent.",
+      "in_this_case": "A trial single on r5c4\u2013r5c7 would clue-satisfy the proper component r2c4, r2c7, r5c4, r5c7. Mark that corridor \u00d7 so those islands can still join the rest of the board.",
+      "images": true
+    },
+    {
+      "technique_id": "connectivity_cut",
+      "title": "Connectivity Cut",
+      "summary": "Keep an escape edge when omitting it would seal a component.",
+      "when": "Either a current proper component has one possible boundary edge, or omitting one target edge at an island forces all its other incident edges to their effective maxima and thereby clue-satisfies a proper component.",
+      "why": "Every proper component must retain a route to the remaining islands. The sole boundary edge is mandatory; likewise, an omission that would consume all capacity inside a proper component is impossible.",
+      "in_this_case": "If r1c3\u2013r5c3 were omitted, r5c1\u2013r5c3 to 2 would be forced and would clue-satisfy the proper component r5c1, r5c3. Draw one bridge on r1c3\u2013r5c3 to preserve an escape.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 9
+    }
+  ]
+}

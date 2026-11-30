@@ -1,0 +1,88 @@
+{
+  "game": "choco_banana",
+  "rules": {
+    "objective": "Decide every cell as black or white, forming rectangular black regions and nonrectangular white regions.",
+    "rules": [
+      "Regions connect through shared edges, not corners.",
+      "Every black region is a rectangle. A single cell or a straight strip counts as a rectangle.",
+      "No white region is a rectangle. Different white regions may remain separate.",
+      "A number gives the total cells in its own region. The numbered cell may be black or white.",
+      "A region may have no number, one number, or several equal numbers."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "small_clue_black",
+      "title": "Small clues are black",
+      "summary": "A clue of 1 or 2 forces its cell black.",
+      "when": "A cell with clue 1 or 2 is still undecided.",
+      "why": "Every orthogonally connected region of one or two cells is a rectangle. White regions cannot be rectangles, so this clue must belong to a black region.",
+      "in_this_case": "R1C1 contains 1. Its one-cell region is necessarily rectangular, so mark R1C1 black.",
+      "images": true
+    },
+    {
+      "technique_id": "completed_region_boundary",
+      "title": "Surround a completed region",
+      "summary": "Give the boundary of a completed numbered region the opposite color.",
+      "when": "A connected decided region contains a clue and already has exactly that many cells. An adjacent cell is undecided.",
+      "why": "An adjacent cell of the same color would join the region and exceed its clue. Every boundary cell must therefore have the other color.",
+      "in_this_case": "The black region at R1C1 has its required one cell. R1C2 touches it, so mark R1C2 white.",
+      "images": true
+    },
+    {
+      "technique_id": "black_rectangle_completion",
+      "title": "Complete a black rectangle",
+      "summary": "Fill gaps inside the bounding rectangle of connected black cells.",
+      "when": "A connected black region leaves undecided cells inside its smallest enclosing rectangle.",
+      "why": "Every rectangle containing that connected region must contain its smallest enclosing rectangle. All cells inside that box must be black.",
+      "in_this_case": "R1C2, R2C1, and R2C2 form a connected black L. Any rectangle containing them also contains R1C1, so mark R1C1 black.",
+      "images": true
+    },
+    {
+      "technique_id": "forbidden_component_join",
+      "title": "Prevent an impossible join",
+      "summary": "Use immediate region-size and shape constraints to rule out a color.",
+      "when": "Joining one undecided cell to its neighboring regions of a color would mix unequal clues, exceed an area, force a white cell inside a black rectangle, or close a rectangular white region.",
+      "why": "Those connected cells necessarily belong to one final region if the joining cell takes that color. A direct violation of the region rules rules out that color, so the cell has the other color.",
+      "in_this_case": "R2C1 is white with clue 8. Making R3C1 white would join its clue 5 to that region. One region cannot have both sizes, so mark R3C1 black.",
+      "images": true
+    },
+    {
+      "technique_id": "required_region_growth",
+      "title": "Take the only continuation",
+      "summary": "Extend a region through its sole available neighboring cell.",
+      "when": "A numbered region is smaller than its clue, or a white region is still rectangular. Only one neighboring undecided cell can continue it without crossing an opposite color or an unequal clue.",
+      "why": "The region must grow to reach its required size or to become nonrectangular. If it has only one possible next cell, that cell must share its color.",
+      "in_this_case": "The white cell R1C5 is still a one-cell rectangle, so its region must grow. R1C4 is black and the board ends above and to the right. R2C5 is the only continuation; mark it white.",
+      "images": true
+    },
+    {
+      "technique_id": "reachable_region_capacity",
+      "title": "Preserve enough reachable area",
+      "summary": "Keep cells needed to give a numbered region enough room.",
+      "when": "A decided numbered region can reach only its required number of compatible cells, or removing an undecided passage would leave fewer than the required number reachable.",
+      "why": "The final connected region lies within the currently reachable compatible cells. If a cell is needed even to meet that upper bound, the region must include it. This is a local numbered-region constraint; separate white regions are allowed.",
+      "in_this_case": "The black clue 6 at R6C1 needs six connected cells. Without R6C3, it can reach only R6C1, R6C2, R7C1, R7C2, and R7C3: five cells. Mark R6C3 black to preserve enough room.",
+      "images": true
+    },
+    {
+      "technique_id": "black_rectangle_support",
+      "title": "Use shared rectangle support",
+      "summary": "Keep colors shared by every rectangle that fits a black region.",
+      "when": "List every rectangle containing a known black region that fits its clue area, current colors, boundary, and any included clues. A cell is inside every rectangle or on every rectangle\u2019s boundary. An undecided clue with no fitting black rectangle is instead white.",
+      "why": "The final black region must be one of these locally feasible rectangles. Common interior cells are black and common boundary cells are white. A cell merely outside their union could belong to a different black region and is not forced white.",
+      "in_this_case": "The black clue 4 at R3C2 has three fitting rectangles: a 2\u00d72 block extending left, a 2\u00d72 block extending right, or a vertical strip down to R6C2. All three contain R4C2, so mark R4C2 black.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 26
+    },
+    {
+      "id": 1,
+      "frames": 26
+    }
+  ]
+}

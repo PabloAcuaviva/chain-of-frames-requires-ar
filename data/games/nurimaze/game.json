@@ -1,0 +1,69 @@
+{
+  "game": "nurimaze",
+  "rules": {
+    "objective": "Color every room black or white to form a white maze with the required S\u2013G route.",
+    "rules": [
+      "Every room is entirely black or entirely white. Rooms containing S, G, circles, or triangles are white.",
+      "Neither color may fill a 2\u00d72 square of cells.",
+      "All white cells connect orthogonally without a cycle. White branches are allowed.",
+      "The unique route from S to G visits every circle and no triangle. Room borders do not block movement."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "no_monochrome_2x2",
+      "title": "Avoid a single-color square",
+      "summary": "Color a room when one 2\u00d72 square has only one supported color for it.",
+      "when": "A 2\u00d72 square contains decided cells or repeated cells of the same room. List its remaining room-color patterns.",
+      "why": "Every room has one color, and a 2\u00d72 square must contain both colors. A room color shared by all remaining patterns is forced.",
+      "in_this_case": "In the square r1c2\u2013r2c3, r1c3, r2c2, and r2c3 are already white because they share S's room. The remaining cell r1c2 must be black, so shade its entire room, including r1c1.",
+      "images": true
+    },
+    {
+      "technique_id": "route_degree_support",
+      "title": "Count route connections",
+      "summary": "Require or exclude an edge by counting the route connections at one cell.",
+      "when": "Use the available neighboring route edges. S and G need one connection; circles and cells already on the route need two. Other cells use zero or two.",
+      "why": "The S\u2013G route cannot branch or revisit a cell. An edge present in every supported local choice is required; an edge absent from every choice is excluded. An exclusion does not shade a room.",
+      "in_this_case": "The white cell r1c1 is not an endpoint. Its only available route edge leads right to S at r1c2; the cell below is black. One connection is not allowed here, so exclude r1c1\u2013r1c2. r1c1 remains a white branch cell.",
+      "images": true
+    },
+    {
+      "technique_id": "white_connectivity",
+      "title": "Keep white cells connected",
+      "summary": "Keep a connecting room white, or shade a room isolated from the white network.",
+      "when": "Inspect the current possible-white graph. One undecided room separates two known white cells, or cannot reach the component containing S.",
+      "why": "All white cells must connect. A room that is the only connection cannot be black; a room with no possible connection to S cannot be white.",
+      "in_this_case": "S at r1c1 can reach only r1c2 without entering the bent room containing r1c3. Both possible exits below that pair lie in this same room. Keep the entire room white so S can connect to G at r3c4.",
+      "images": true
+    },
+    {
+      "technique_id": "white_cycle_prevention",
+      "title": "Prevent a white cycle",
+      "summary": "Shade a room that would close an explicit white cycle.",
+      "when": "Find a cycle inside an undecided room, or two distinct contacts from that room into the same established white component.",
+      "why": "Cells of one room share a color. Whitening the room would close the displayed cycle, which the white-tree rule forbids.",
+      "in_this_case": "The undecided corner r1c4 touches white cells r1c3 and r2c4. Those cells already connect by the long white path down column 2, across row 4, and up column 4. Whitening r1c4 would close a 10-edge cycle, so shade it.",
+      "images": true
+    },
+    {
+      "technique_id": "route_bridge_support",
+      "title": "Use route bridges",
+      "summary": "Require a bridge between S and G, or exclude a bridge into a side branch.",
+      "when": "In the possible-route graph, one edge is the only connection across a cut. Triangles and recorded exclusions are absent from this graph.",
+      "why": "If S and G lie on opposite sides, their route must cross the bridge. If both endpoints lie on the same side, a simple route cannot enter the other side and cross the same bridge again to return.",
+      "in_this_case": "The left-column cells r1c1, r2c1, and r3c1 form a possible-route branch. Black cells block its right side and the triangle at r4c1 blocks its bottom. Its only entrance is r1c1\u2013r1c2, beside G. Neither endpoint lies inside the branch, so exclude that edge without shading the branch cells.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 12
+    },
+    {
+      "id": 1,
+      "frames": 12
+    }
+  ]
+}

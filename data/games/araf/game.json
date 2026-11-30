@@ -1,0 +1,51 @@
+{
+  "game": "araf",
+  "rules": {
+    "objective": "Divide the grid into connected regions whose areas lie strictly between their two clues.",
+    "rules": [
+      "Every cell belongs to exactly one orthogonally connected region.",
+      "Every region contains exactly two numbered clues.",
+      "A region\u2019s cell count is strictly larger than its smaller clue and strictly smaller than its larger clue.",
+      "Draw boundaries along cell edges. Regions may have any connected shape, including holes."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "region_limits",
+      "title": "Region limits",
+      "summary": "Keep clue pairs within their strict area limits, and grow through a sole exit.",
+      "when": "Separate neighboring joined units if joining them would put more than two clues in one region, or leave no area strictly between their two clues. A unit that still needs to grow must join its only available neighboring unit.",
+      "why": "Each region is connected and has exactly two clues. Its area must be larger than the smaller clue and smaller than the larger clue. An unfinished unit cannot stay isolated when only one neighboring unit can extend it.",
+      "in_this_case": "The two 1 clues at r1c1 and r1c2 cannot share a region: no area is strictly between 1 and 1. Draw their separating boundary.",
+      "images": true
+    },
+    {
+      "technique_id": "clue_region_consensus",
+      "title": "Clue region consensus",
+      "summary": "Keep the edge facts shared by every possible region containing a clue.",
+      "when": "List every connected region that can contain one clue, using the current boundaries and joins, exactly two clues, and the strict area rule. Join an edge if both cells lie in every possibility; draw a boundary if every possibility contains exactly one of its cells.",
+      "why": "The clue belongs to one of these possible regions. A fact shared by all of them must hold, even while its partner or complete shape remains uncertain. Cells outside a possibility alone give no edge information.",
+      "in_this_case": "The 4 at r1c1 has two possible regions, paired with either the 1 at r1c3 or the 7 at r2c1. Both contain r1c2 and leave out r2c2. Therefore draw the boundary between r1c2 and r2c2.",
+      "images": true
+    },
+    {
+      "technique_id": "cell_coverage_consensus",
+      "title": "Cell coverage consensus",
+      "summary": "Use every possible region that can cover an unnumbered joined unit.",
+      "when": "For an unnumbered joined unit, collect all possible clue-pair regions that cover it. Join an edge when both cells occur in every covering region; draw a boundary when exactly one endpoint occurs in every covering region.",
+      "why": "Every cell must belong to a region. The covering regions may use different clue pairs, but any edge fact shared by all of them is still forced. This uses coverage of the actual cell, without assuming a region and solving the rest of the puzzle.",
+      "in_this_case": "The unnumbered cell r3c5 has two possible covering regions: one uses the 2 at r1c5 and the 4 at r2c5; the other uses that 4 and the 6 at r3c2. Both contain r2c5, so join r2c5 to r3c5.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 13
+    },
+    {
+      "id": 1,
+      "frames": 15
+    }
+  ]
+}

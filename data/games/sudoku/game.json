@@ -1,0 +1,69 @@
+{
+  "game": "sudoku",
+  "rules": {
+    "objective": "Fill every empty cell of the 9x9 grid with a digit from 1 through 9.",
+    "rules": [
+      "Every row contains each digit from 1 through 9 exactly once.",
+      "Every column contains each digit from 1 through 9 exactly once.",
+      "Every 3x3 box contains each digit from 1 through 9 exactly once.",
+      "The given digits cannot be changed."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "naked_single",
+      "title": "Naked Single",
+      "summary": "Place the only remaining candidate in a cell.",
+      "when": "After applying all current row, column, box, and active-rule restrictions, an empty cell's candidate set contains exactly one digit.",
+      "why": "The cell must contain one legal digit. If every other digit is already impossible, the sole remaining candidate is forced.",
+      "in_this_case": "At r1c7, every digit except 2 is already excluded by the row, column, and box constraints. Because 2 is the cell's only remaining candidate, r1c7 must be 2.",
+      "images": true
+    },
+    {
+      "technique_id": "hidden_single",
+      "title": "Hidden Single",
+      "summary": "Place a digit that has only one possible cell inside a complete house.",
+      "when": "Within a row, column, box, or other scope known to contain every digit exactly once, one missing digit appears in the candidate set of only one empty cell.",
+      "why": "The house must contain that digit somewhere. Since every other cell excludes it, the remaining candidate cell is forced even if that cell has other candidates.",
+      "in_this_case": "In the top-middle 3\u00d73 box, digit 2 must appear somewhere. r1c6 is the only cell in that box that can still contain 2, so r1c6 must be 2 even though the cell may have other candidates.",
+      "images": true
+    },
+    {
+      "technique_id": "locked_candidates",
+      "title": "Locked Candidates",
+      "summary": "Eliminate a digit from one house when all of its candidates in an intersecting house lie inside their overlap.",
+      "when": "For a digit and two overlapping complete houses, every candidate in one house lies in the shared cells. Remove that digit from the other house outside the overlap.",
+      "why": "The first house must place the digit in one of the shared cells. That same placement already satisfies and occupies the digit in the intersecting house, so no outside cell there can also contain it.",
+      "in_this_case": "In column 7, digit 7 can appear only at r5c7 or r6c7. Both cells lie in the same middle-right 3\u00d73 box, so that box's 7 must occupy column 7. Therefore, r6c9, which is in the same box but outside column 7, cannot contain 7.",
+      "images": true
+    },
+    {
+      "technique_id": "naked_pair",
+      "title": "Naked Pair",
+      "summary": "Reserve two digits for two cells with the same two-candidate set and remove them elsewhere in the house.",
+      "when": "Two cells in one all-different house have exactly the same two candidates. Eliminate those two digits from every other cell in that house.",
+      "why": "The two cells must take the two digits in some order. They consume both occurrences available in the house, so neither digit can appear in any other cell there.",
+      "in_this_case": "Within the top-left 3\u00d73 box, r2c1 and r2c3 each have exactly the same two candidates: 7 and 8. Those two digits must occupy those two cells in some order, so no other cell in the box can use either digit. In this frame, that removes candidate 7 from r1c2.",
+      "images": true
+    },
+    {
+      "technique_id": "skyscraper",
+      "title": "Skyscraper",
+      "summary": "Use two offset strong links for one digit to eliminate that digit from cells that see both roofs.",
+      "when": "Two parallel rows or columns each contain exactly two candidates for one digit. One endpoint from each pair shares a base house, while the two other endpoints are the roofs. Eliminate the digit from any cell that sees both roofs.",
+      "why": "At least one roof must contain the digit: if one base endpoint is false its roof is true, while if it is true the shared base house makes the other base endpoint false and forces the other roof. A cell seeing both roofs therefore cannot contain the digit.",
+      "in_this_case": "In row 5, digit 4 can occur only at r5c5 or r5c3; in row 7, it can occur only at r7c5 or r7c2. The two base cells r5c5 and r7c5 share column 5, so they cannot both be 4, which means at least one roof cell, r5c3 or r7c2, must be 4. Cell r4c2 sees both roof cells, so r4c2 cannot contain 4.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 10
+    },
+    {
+      "id": 1,
+      "frames": 10
+    }
+  ]
+}

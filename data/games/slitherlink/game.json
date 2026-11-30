@@ -1,0 +1,77 @@
+{
+  "game": "slitherlink",
+  "rules": {
+    "objective": "Draw one non-empty simple loop along the grid edges while satisfying every numbered cell.",
+    "rules": [
+      "The loop may not cross, branch, or contain a disconnected second loop.",
+      "A number from 0 through 3 gives the exact number of that cell's four surrounding edges used by the loop.",
+      "An empty cell imposes no local edge-count clue."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "clue_saturation",
+      "title": "Clue Saturation",
+      "summary": "Finish a clue when its loop count is met or all unknowns are needed.",
+      "when": "For one clue, either its current loop-edge count already equals the clue, or that count plus every remaining unknown incident edge equals the clue.",
+      "why": "A clue has exactly its printed number of loop edges. Once that count is met, every other incident edge is excluded; when every unknown is needed to reach it, every unknown is a loop edge.",
+      "in_this_case": "r3c2 is clue 0 and already has 0 loop edges. Its count is met, so exclude Hr3c2.",
+      "images": true
+    },
+    {
+      "technique_id": "vertex_degree",
+      "title": "Vertex Degree",
+      "summary": "Use the rule that every loop vertex has degree two.",
+      "when": "At a vertex, two loop edges are already present; or one loop edge has only one possible continuation; or no loop edge and only one unknown remain.",
+      "why": "A Slitherlink loop cannot branch or end. Every used vertex therefore has exactly two loop edges, while every unused vertex has degree zero.",
+      "in_this_case": "vertex r3c1 has one loop edge, one excluded edge, and only Vr2c1 unknown. Draw that edge so the path continues with degree two.",
+      "images": true
+    },
+    {
+      "technique_id": "premature_loop_prevention",
+      "title": "Premature Loop Prevention",
+      "summary": "Do not close a loop while required work remains outside it.",
+      "when": "The endpoints of an unknown edge are already joined by the current loop path, and adding that edge would close the component while another loop edge or an unsatisfied clue remains outside the cycle.",
+      "why": "The final answer is one non-branching loop. Once a component closes, no later edge can attach to it, so closing it before all required loop work is included is impossible.",
+      "in_this_case": "The endpoints of Hr2c3 are already joined by the recorded 3-edge loop path. Drawing it would close that cycle while Hr1c1 is another loop edge outside it, so exclude Hr2c3.",
+      "images": true
+    },
+    {
+      "technique_id": "edge_pair_constraints",
+      "title": "Edge-Pair Constraints",
+      "summary": "Combine clue and vertex relations until one edge value is forced.",
+      "when": "Direct counts stall, but locally admissible assignments at nearby clues and vertices constrain a shared pair of edges. Intersect and compose the binary relations until one edge has a singleton domain.",
+      "why": "Every global solution must satisfy each projected local relation. Intersection and composition only remove pair assignments that cannot satisfy all those necessary relations, so a singleton edge domain is forced.",
+      "in_this_case": "At clue r1c5 (1), Hr1c5 and Vr1c6 cannot both be loop edges. At corner vertex r1c6 those same two edges must be equal because the vertex degree is zero or two. Only both excluded satisfies both relations, so exclude Hr1c5.",
+      "images": true
+    },
+    {
+      "technique_id": "face_parity",
+      "title": "Face Parity",
+      "summary": "Follow same/opposite inside-outside relations across decided edges.",
+      "when": "A decided-edge path in the dual graph already relates the two faces on opposite sides of an unknown edge. Excluded edges preserve parity and loop edges flip it.",
+      "why": "Crossing the single loop changes between inside and outside exactly once; crossing an excluded edge does not. The XOR along any decided dual path therefore fixes whether the target separator must be loop or excluded.",
+      "in_this_case": "The 5-edge dual path from the exterior to r3c1 contains 3 parity flips, an odd total. Those faces are opposite, so their boundary Vr3c1 must be a loop edge.",
+      "images": true
+    },
+    {
+      "technique_id": "bounded_window_consensus",
+      "title": "Bounded Window Consensus",
+      "summary": "Compare every locally valid arrangement in one 2x2 window.",
+      "when": "The approved face-parity profile has stalled. In one 2x2 cell window, enumerate arrangements compatible with current edge decisions, all window clues, and degree zero-or-two at each incident vertex, leaving unknown boundary continuations free.",
+      "why": "Every global solution restricts to one locally admissible window arrangement. If every such arrangement gives the target edge the same value, every global solution must give it that value.",
+      "in_this_case": "In window r1c1\u2013r2c2, the clues r1c1=2, r2c1=2, r2c2=3 admit 3 local arrangements. All agree to draw Hr1c1.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 61
+    },
+    {
+      "id": 1,
+      "frames": 61
+    }
+  ]
+}

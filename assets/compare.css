@@ -1,0 +1,90 @@
+.compare { margin: calc(var(--cell) * 1.5) 0 0; }
+.compare > figcaption {
+  margin-top: 1.1rem; max-width: 46rem;
+  font-size: 0.86rem; line-height: 1.45; color: var(--pencil);
+}
+.compare button { font: inherit; color: inherit; cursor: pointer; }
+
+.cmp-tabs {
+  display: flex; flex-wrap: wrap; gap: 0.1rem 1.25rem; margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgb(0 0 0 / 0.28);
+}
+.cmp-tabs button {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font-size: 0.95rem; background: transparent; border: 0; color: var(--pencil);
+  padding: 0.3rem 0 0.45rem; border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.cmp-tabs button:hover { color: var(--ink); }
+.cmp-tabs button.active { color: var(--ink); border-bottom-color: var(--ink); }
+.cmp-tabs button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.cmp-thumb {
+  width: 24px; height: 24px; background: #fff; border: 2px solid #fff; line-height: 0;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
+}
+.cmp-thumb img { width: 100%; height: auto; }
+
+.cmp-boards {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 23rem)); gap: 1.5rem 3rem;
+  padding-top: 0.6rem;
+}
+.cmp-name { margin: 0 0 0.75rem; font-size: 1rem; }
+.cmp-pin { position: relative; }
+.cmp-pin .tape { top: -11px; left: 50%; transform: translateX(-50%) rotate(-3deg); }
+.cmp-boards .sheet { border-width: 6px; }
+.cmp-joint .sheet { --lean: -0.6deg; }
+.cmp-ar .sheet { --lean: 0.5deg; }
+.cmp-wrong { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.cmp-wrong path {
+  fill: none; stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.cmp-body { display: grid; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1100px) {
+  .cmp-body { grid-template-columns: minmax(0, 49rem) minmax(17rem, 1fr); column-gap: 3rem; align-items: start; }
+  .cmp-body .cmp-transport { margin-top: 2.55rem; flex-direction: column; align-items: stretch; }
+  .cmp-body .cmp-tl { flex: none; }
+}
+
+.cmp-transport {
+  --lean: -0.4deg;
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.9rem 1.4rem;
+  max-width: 49rem; padding: 0.85rem 1rem 1.5rem; margin-top: 1.6rem;
+}
+.cmp-buttons { display: flex; align-items: center; gap: 0.4rem; }
+.cmp-buttons button {
+  font-family: var(--mono); font-size: 0.76rem; padding: 0.3rem 0.65rem;
+  border: 1px solid var(--note-pencil); background: rgb(255 255 255 / 0.38); color: var(--note-pencil);
+}
+.cmp-buttons button:hover { border-color: var(--note-ink); color: var(--note-ink); background: rgb(255 255 255 / 0.6); }
+.cmp-buttons .primary { color: var(--note-ink); border-color: var(--note-ink); min-width: 4.4rem; }
+.cmp-buttons button:focus-visible { outline: 2px solid var(--note-ink); outline-offset: 2px; }
+.cmp-readout { font: 0.78rem/1.9 var(--mono); color: var(--note-ink); margin: 0; white-space: nowrap; }
+
+.cmp-tl { display: grid; gap: 3px; flex: 1 1 16rem; padding: 2px; cursor: pointer; }
+.cmp-tl-row {
+  display: grid; grid-template-columns: 14px repeat(var(--cols, 12), minmax(0, 24px));
+  gap: 3px; align-items: center;
+}
+.cmp-tl-mk { display: flex; align-items: center; justify-content: center; }
+.cmp-tl .cell {
+  aspect-ratio: 1; min-width: 0; border: 1px solid rgb(0 0 0 / 0.38); background: rgb(255 255 255 / 0.5);
+}
+.cmp-tl .cell:hover { border-color: var(--note-ink); }
+.cmp-tl .cell.bad { box-shadow: inset 0 0 0 2px #a94e9b; border-color: #a94e9b; }
+.cmp-tl .cell.none { visibility: hidden; }
+.cmp-tl .cell.current { outline: 2px solid var(--ink); outline-offset: 1px; z-index: 1; }
+.cmp-tl-nums .num { font: 0.62rem/1.2 var(--mono); color: var(--note-pencil); text-align: center; }
+.cmp-tl-nums .num.current { color: var(--note-ink); font-weight: 700; }
+.cmp-tl:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+@media (max-width: 760px) {
+  .cmp-tabs { gap: 0 1rem; }
+  .cmp-tabs button { font-size: 0.86rem; }
+  .cmp-boards { gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cmp-name { font-size: 0.86rem; }
+  .cmp-boards .sheet { border-width: 4px; }
+  .cmp-wrong path { stroke-width: 2.4; }
+  .cmp-transport { padding: 0.75rem 0.8rem 1.4rem; gap: 0.8rem; }
+  .cmp-tl { flex-basis: 100%; }
+}

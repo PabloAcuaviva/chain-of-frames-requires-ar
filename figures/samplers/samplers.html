@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order of denoising steps</title>
+<link rel="stylesheet" href="../../assets/materials.css">
+<link rel="stylesheet" href="samplers.css">
+</head>
+<body>
+  <div class="graph">
+    <span class="tape tape--l" aria-hidden="true"></span>
+    <span class="tape tape--r" aria-hidden="true"></span>
+    <div class="controls">
+      <span class="ctl-label" id="h-label">frames <i>H</i></span>
+      <div class="cells" id="horizons" role="group" aria-labelledby="h-label"></div>
+      <button id="run" class="textbtn">run</button>
+      <span class="clock" id="clock" aria-live="polite"></span>
+    </div>
+
+    <div class="band">
+      <div class="blabel">
+        <b>joint denoising</b>
+        <span id="joint-count"></span>
+      </div>
+      <svg id="joint" role="img" aria-labelledby="joint-desc"><desc id="joint-desc"></desc></svg>
+    </div>
+    <div class="band">
+      <div class="blabel">
+        <b>autoregressive</b>
+        <span id="ar-count"></span>
+      </div>
+      <svg id="ar" role="img" aria-labelledby="ar-desc"><desc id="ar-desc"></desc></svg>
+    </div>
+    <div class="band axisband">
+      <div class="blabel"></div>
+      <svg id="axis" aria-hidden="true"></svg>
+    </div>
+
+    <ul class="legend">
+      <li><span class="sw sw--joint"></span><span class="sw sw--ar"></span>updated by the step in that column</li>
+      <li><span class="sw sw--done"></span>frame finished</li>
+      <li><span class="sw sw--read"></span>read as input</li>
+    </ul>
+  </div>
+  <script type="module" src="samplers.js"></script>
+</body>
+</html>

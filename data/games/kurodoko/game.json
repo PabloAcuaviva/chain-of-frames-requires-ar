@@ -1,0 +1,69 @@
+{
+  "game": "kurodoko",
+  "rules": {
+    "objective": "Mark every cell black or white so all clues have the stated orthogonal visibility and the black/white layout satisfies the Kurodoko constraints.",
+    "rules": [
+      "Every numbered cell is white.",
+      "A number equals its own cell plus all consecutive white cells visible in the four orthogonal directions, stopping at the first black cell or the board edge.",
+      "Black cells may not share an orthogonal edge.",
+      "All white cells form one orthogonally connected component."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "black_neighbor_white",
+      "title": "Black Neighbor White",
+      "summary": "Mark every orthogonal neighbor of a black cell white.",
+      "when": "A cell is already black and an orthogonally adjacent cell is still undecided.",
+      "why": "Kurodoko forbids two black cells from sharing an edge, so every orthogonal neighbor of a black cell must remain white.",
+      "in_this_case": "r2c3 is black and shares an edge with r1c3. Therefore r1c3 must be white.",
+      "images": true
+    },
+    {
+      "technique_id": "visibility_overlap_white",
+      "title": "Visibility Overlap White",
+      "summary": "Keep a cell white when every feasible clue view includes it.",
+      "when": "Enumerate the ways a clue's required visible cells can be distributed across its four orthogonal rays. A still-undecided cell lies in the visible white prefix of every feasible allocation.",
+      "why": "The final solution must realize one feasible allocation. A cell seen as white in all of them cannot be a blocker.",
+      "in_this_case": "Clue 3 at r4c4 has 1 feasible four-ray allocation(s). r5c4 is visible in every allocation, so mark it white.",
+      "images": true
+    },
+    {
+      "technique_id": "visibility_cutoff_black",
+      "title": "Visibility Cutoff Black",
+      "summary": "Shade a cell when every feasible clue view stops there.",
+      "when": "Across every feasible four-ray allocation for one clue, the same undecided cell is the first blocker on its ray.",
+      "why": "The clue must stop before seeing beyond that position in every valid allocation, so the shared cutoff cell must be black.",
+      "in_this_case": "Clue 3 at r4c4 has 1 feasible four-ray allocation(s). r4c3 is the first blocker in every allocation, so mark it black.",
+      "images": true
+    },
+    {
+      "technique_id": "paired_clue_consensus",
+      "title": "Paired Clue Consensus",
+      "summary": "Combine aligned clues and keep colors shared by every pairing.",
+      "when": "Two clues share a row or column. Combine their feasible visibility allocations, discard pairs whose white and black assignments conflict, and inspect what remains.",
+      "why": "The solution must realize one compatible allocation for each clue. A cell assigned the same color by every compatible pair is forced.",
+      "in_this_case": "The aligned clues at r6c6 and r7c6 have 2 compatible allocation pair(s). Every pair makes r7c5 white, so commit that color.",
+      "images": true
+    },
+    {
+      "technique_id": "connectivity_bridge_white",
+      "title": "Connectivity Bridge White",
+      "summary": "Keep a bridge cell white when shading it would split known whites.",
+      "when": "Removing one undecided cell from the possible-white graph separates already confirmed white cells into at least two components.",
+      "why": "All white cells must belong to one orthogonally connected component. The separating cell cannot be black if the known white witnesses would then have no route to reconnect.",
+      "in_this_case": "If r5c2 were black, the possible-white graph would split into 2 components separating confirmed-white witnesses r1c1, r5c1. Mark r5c2 white to preserve connectivity.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 21
+    },
+    {
+      "id": 1,
+      "frames": 22
+    }
+  ]
+}

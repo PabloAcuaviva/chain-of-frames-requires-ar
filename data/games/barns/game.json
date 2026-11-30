@@ -1,0 +1,61 @@
+{
+  "game": "barns",
+  "rules": {
+    "objective": "Draw one closed loop through every cell.",
+    "rules": [
+      "Draw horizontal and vertical connections between neighboring cell centers. Stay inside the board and never cross a thick wall.",
+      "Visit every ordinary white cell exactly once, using two connections. Turns are allowed there.",
+      "Go straight through every blue ice cell. You may visit it once, or twice by crossing horizontally and vertically.",
+      "At an ice crossing, each direction continues straight; the two passages do not join.",
+      "Make a single circuit, with no branches, dead ends, or repeated connections."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "cell_shape_consensus",
+      "title": "Complete a cell's route",
+      "summary": "Complete the connections that every remaining cell route shares.",
+      "when": "A cell's type, walls, and existing decisions leave only a few legal ways through it.",
+      "why": "Every cell must be visited. Ordinary cells use exactly two connections; ice uses opposite pairs. A connection shared by every remaining route is required, and a connection used by none is excluded.",
+      "in_this_case": "At r1c3, the ice cell has these remaining routes: right + left. Every remaining route agrees on the marked edges. Draw r1c2\u2013r1c3; Draw r1c3\u2013r1c4; Exclude r1c3\u2013r2c3.",
+      "images": true
+    },
+    {
+      "technique_id": "premature_loop_prevention",
+      "title": "Keep the loop open",
+      "summary": "Keep a partial loop open until it can include the rest of the board.",
+      "when": "One undecided connection joins the two ends of an existing path, with required cells or drawn connections outside that path.",
+      "why": "Closing that path would make a separate circuit. It cannot reconnect to the remaining work without branching; the two directions through an ice crossing also stay separate.",
+      "in_this_case": "The drawn path runs from r4c2 through r4c1 and r5c1 to r5c2. Joining r4c2\u2013r5c2 would close a four-cell circuit, leaving r1c1 and the rest of the board outside it. Exclude r4c2\u2013r5c2.",
+      "images": true
+    },
+    {
+      "technique_id": "two_exit_cut",
+      "title": "Use both exits",
+      "summary": "A region with only two available exits needs both.",
+      "when": "A proper group of cells has exactly two connections across its boundary that are neither walls nor excluded.",
+      "why": "The loop visits cells inside and outside the group, so it must cross this boundary and return. With only two connections available, both must be used. This remains true when the loop crosses itself on ice.",
+      "in_this_case": "Cells r1c5, r2c5, and r3c5 have only two available exits: r1c4\u2013r1c5 and r3c5\u2013r4c5. The exclusions beside r2c5 and r3c5 block the other connections. The loop must enter this group and leave it, so draw both exits.",
+      "images": true
+    },
+    {
+      "technique_id": "checkerboard_visit_balance",
+      "title": "Balance the visits",
+      "summary": "Use equal visits of the two checkerboard colors to determine ice crossings.",
+      "when": "The possible extra visits at ice crossings leave a tight upper or lower bound on the difference between black and white visits.",
+      "why": "Every step changes checkerboard color, so a closed loop has equal visits of each color. An ice crossing visits its cell twice and contributes one extra visit. A crossing must be required or forbidden when that is the only way to balance the totals.",
+      "in_this_case": "With r1c1 colored black, this board has 13 black cells and 12 white cells. The crossing already drawn at white r3c4 balances those visits. The other white ice cell cannot cross, so black r4c4 must be visited once. Mark it with a circled 1; its horizontal or vertical direction is still undecided.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 22
+    },
+    {
+      "id": 1,
+      "frames": 28
+    }
+  ]
+}

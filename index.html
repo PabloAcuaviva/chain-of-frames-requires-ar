@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chain of Frames Requires Autoregressive Generation</title>
+<meta name="description" content="Joint and autoregressive video generation compared on Game of Life and logic puzzles, with a film, the training videos, the results and the dataset.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23faf9f6'/%3E%3Crect x='34' y='6' width='24' height='24' fill='%23fae260'/%3E%3Cpath d='M6 6h52v52H6zM32 6v52M6 32h52' fill='none' stroke='%23000' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/materials.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/results.css">
+<link rel="stylesheet" href="assets/compare.css">
+</head>
+<body>
+
+<nav class="flags" aria-label="Sections">
+  <ol>
+    <li><a class="flag note--pink" href="#comparison">Joint vs AR<span class="sub" aria-hidden="true"></span></a></li>
+    <li><a class="flag note--sky" href="#videos">Videos<span class="sub" aria-hidden="true"></span></a></li>
+    <li><a class="flag note--yellow" href="#results">Results<span class="sub" aria-hidden="true"></span></a></li>
+    <li><a class="flag note--orange" href="#dataset">Dataset<span class="sub" aria-hidden="true"></span></a></li>
+    <li><a class="flag note--lime" href="#conclusion">Conclusion<span class="sub" aria-hidden="true"></span></a></li>
+  </ol>
+</nav>
+
+<header class="hero page">
+  <div class="hero-stage" id="film">
+    <video controls playsinline preload="metadata" width="1920" height="1080"
+      poster="assets/film/poster.png"
+      aria-label="Film, 63 seconds, with sound">
+      <source src="assets/film/chain_of_frames.mp4" type="video/mp4">
+      <a href="assets/film/chain_of_frames.mp4">Download the film</a>
+    </video>
+    <div class="hero-text">
+      <h1>Chain of Frames Requires Autoregressive Generation</h1>
+      <p class="byline">Pablo Acuaviva, Sebastian Stapf, Aram Davtyan, Paolo Favaro<br>Computer Vision Group, Institute of Computer Science, University of Bern<br><a href="mailto:pablo.acuavivahuertos@unibe.ch" style="font: 400 0.8em var(--mono); color: inherit; text-decoration-color: var(--pencil-light); text-underline-offset: 0.2em; pointer-events: auto;">pablo.acuavivahuertos@unibe.ch</a></p>
+      <button class="film-play note note--yellow" type="button" hidden>
+        <svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>
+        Play the film <span class="dur">1:02</span>
+      </button>
+    </div>
+    <div class="film-bar" hidden>
+      <button type="button" class="fb fb-toggle">Pause</button>
+      <input type="range" class="fb-seek" min="0" max="62.7" step="0.1" value="0" aria-label="Position in the film">
+      <span class="fb-time">0:00 / 1:02</span>
+      <button type="button" class="fb fb-sound">Sound off</button>
+      <button type="button" class="fb fb-full">Full screen</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="summary" class="page spread" aria-label="Summary">
+    <div class="prose">
+      <p class="lead">Video models are increasingly used as visual problem
+      solvers, and their frames are often read as the steps of a solution, a
+      chain of frames analogous to chain of thought in language models. A
+      language model writes its chain token by token, whereas most video
+      models denoise all frames jointly. We show that such models fall behind
+      autoregressive (AR) ones as solutions grow longer. Both schemes apply
+      the same network iteratively, but autoregression completes each frame
+      or block before generating the next. We hypothesize that autoregression
+      makes sequential tasks easier to learn by breaking them down into a
+      sequence of simple transitions. A joint model is instead trained at
+      every denoising step to predict the entire sequence, so it must span
+      increasingly large jumps from the initial state to later frames, and
+      these jumps are harder to learn than the transition from one frame to
+      the next.</p>
+    </div>
+    <div class="aside summary-more">
+    <p class="lead">We investigate this hypothesis by fine-tuning video
+    models under both schemes on Game of Life and on logic puzzles. Adding
+    denoising steps does not close the accuracy gap. Our results suggest that
+    solving sequential tasks through a chain of frames requires
+    autoregressive generation.</p>
+    <aside class="note note--yellow" aria-label="Main results">
+      <p class="note-title">Solve rate (%)</p>
+      <table class="pencil-table nums">
+        <thead><tr><td></td>
+          <th scope="col"><span class="named"><svg class="mk" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><circle cx="6" cy="6.4" r="4.4" fill="#3d64b3"/></svg>Joint</span></th>
+          <th scope="col"><span class="named"><svg class="mk" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 1.296L11.002 9.973L0.998 9.973Z" fill="#c65a2e"/></svg>AR</span></th>
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row">Game of Life, ten frames ahead</th>
+            <td data-v="gol.rates.lingbot|10|joint.pct">2.6</td>
+            <td data-v="gol.rates.lingbot|10|ar.pct">99.9</td></tr>
+          <tr><th scope="row">Ten puzzle games, mean</th>
+            <td data-v="puzzles.mean.joint.pct">67.8</td>
+            <td data-v="puzzles.mean.ar.pct">76.5</td></tr>
+        </tbody>
+      </table>
+      <p class="note-foot">Both rows use LingBot-Video 1.3B.</p>
+    </aside>
+    </div>
+  </section>
+
+  <section id="comparison" class="page">
+    <div class="spread">
+      <div class="prose">
+        <h2>Joint and autoregressive generation</h2>
+        <p>A video diffusion model turns noise into a clip over a series of
+        denoising steps. A joint model updates every frame at each step, so no
+        frame is finished before another. An autoregressive model finishes one
+        frame, or one block of frames, and conditions on it before starting
+        the next.</p>
+        <p>Each denoising step of a joint model is trained to predict the
+        whole video in one pass through the network, and the number of steps
+        is fixed before sampling. Since the network has a fixed depth, one pass
+        can work out only so many frames. An AR model spends a few steps on
+        each frame and starts from the frame it has just finished, so a longer
+        solution gets more steps in sequence.</p>
+      </div>
+      <aside class="aside note note--pink" aria-label="Margin note">
+        <p class="note-title">Denoising steps in sequence</p>
+        <table class="pencil-table">
+          <tr><th>joint generation</th><td class="formula">T</td>
+              <td>fixed in advance</td></tr>
+          <tr><th>blocks of <i>b</i> frames</th><td class="formula">(H/b)·k</td>
+              <td>grows with the number of blocks</td></tr>
+          <tr><th>one frame at a time</th><td class="formula">H·k</td>
+              <td>grows with the number of frames</td></tr>
+        </table>
+        <p class="note-foot">For a video of H frames, with T steps for the
+        joint model and k steps for each block or frame.</p>
+      </aside>
+    </div>
+    <figure class="fig-wide fig-samplers">
+      <iframe class="fig-frame" id="samplers" src="figures/samplers/samplers.html"
+        title="Order of denoising steps in joint and autoregressive generation"></iframe>
+      <figcaption>The order of denoising steps in joint and autoregressive
+      generation of H frames from the input c.</figcaption>
+    </figure>
+  </section>
+
+  <section id="videos" class="page">
+    <div class="prose full">
+      <h2>Solution videos</h2>
+      <p>In our training videos, each frame adds a small part of the
+      solution to the frame before it, so a model that generates the frames
+      in order can work out one part at a time. The tasks are Game of Life
+      and ten logic puzzle games.</p>
+    </div>
+
+    <div class="part" id="videos-gol" data-flag="Game of Life">
+      <h3>Game of Life</h3>
+      <p class="prose full">Each video starts from a 10×10 board and applies
+      Conway's rule once per frame, for 2, 5, 7 or 10 frames. The last frame
+      is the answer.</p>
+      <figure class="solve">
+        <ol class="frames frames--row" aria-label="Frames of one video">
+          <li class="fr"><div class="sheet"><img src="data/gol/frame_000.png" width="384" height="384" alt="Frame 0, the start board"></div><figcaption><b>0</b> start</figcaption></li>
+          <li class="fr"><div class="sheet"><img src="data/gol/frame_001.png" width="384" height="384" alt="Frame 1"></div><figcaption><b>1</b></figcaption></li>
+          <li class="fr"><div class="sheet"><img src="data/gol/frame_002.png" width="384" height="384" alt="Frame 2"></div><figcaption><b>2</b></figcaption></li>
+          <li class="fr"><div class="sheet"><img src="data/gol/frame_003.png" width="384" height="384" alt="Frame 3"></div><figcaption><b>3</b></figcaption></li>
+          <li class="fr"><div class="sheet"><img src="data/gol/frame_004.png" width="384" height="384" alt="Frame 4"></div><figcaption><b>4</b></figcaption></li>
+          <li class="fr"><div class="sheet"><img src="data/gol/frame_005.png" width="384" height="384" alt="Frame 5, the answer"></div><figcaption><b>5</b> answer</figcaption></li>
+        </ol>
+        <figcaption>A five-frame video from the training data.</figcaption>
+      </figure>
+    </div>
+
+    <div class="part" id="videos-puzzles" data-flag="Puzzle games">
+      <h3>Puzzle games</h3>
+      <p class="prose full">In a logic puzzle the solver also has to choose
+      what to work out next. Each frame applies one round of a single solving
+      technique and, in games with cues, draws a cue for that technique. We
+      keep puzzles that these techniques solve without guessing, so no video
+      undoes a frame.</p>
+      <figure class="solve">
+        <ol class="frames frames--row frames--long" aria-label="Frames of one Akari video">
+          <li class="fr"><div class="sheet"><img src="data/games/akari/instances/1/frame_000.png" width="384" height="384" alt="Frame 0, the unsolved puzzle" loading="lazy"></div><figcaption><b>0</b> start</figcaption></li>
+          <li class="fr"><div class="sheet"><img src="data/games/akari/instances/1/frame_001.png" width="384" height="384" alt="Frame 1" loading="lazy"></div><figcaption><b>1</b></figcaption></li>
+          <li class="fr"><div class="sheet"><img src="data/games/akari/instances/1/frame_002.png" width="384" height="384" alt="Frame 2" loading="lazy"></div><figcaption><b>2</b></figcaption></li>
+          <li class="fr"><div class="sheet"><img src="data/games/akari/instances/1/frame_003.png" width="384" height="384" alt="Frame 3" loading="lazy"></div><figcaption><b>3</b></figcaption></li>
+          <li class="fr"><div class="sheet"><img src="data/games/akari/instances/1/frame_004.png" width="384" height="384" alt="Frame 4" loading="lazy"></div><figcaption><b>4</b></figcaption></li>
+          <li class="fr"><div class="sheet"><img src="data/games/akari/instances/1/frame_005.png" width="384" height="384" alt="Frame 5" loading="lazy"></div><figcaption><b>5</b></figcaption></li>
+          <li class="fr"><div class="sheet"><img src="data/games/akari/instances/1/frame_006.png" width="384" height="384" alt="Frame 6" loading="lazy"></div><figcaption><b>6</b></figcaption></li>
+          <li class="fr"><div class="sheet"><img src="data/games/akari/instances/1/frame_007.png" width="384" height="384" alt="Frame 7" loading="lazy"></div><figcaption><b>7</b></figcaption></li>
+          <li class="fr"><div class="sheet"><img src="data/games/akari/instances/1/frame_008.png" width="384" height="384" alt="Frame 8" loading="lazy"></div><figcaption><b>8</b></figcaption></li>
+          <li class="fr"><div class="sheet"><img src="data/games/akari/instances/1/frame_009.png" width="384" height="384" alt="Frame 9" loading="lazy"></div><figcaption><b>9</b></figcaption></li>
+          <li class="fr"><div class="sheet"><img src="data/games/akari/instances/1/frame_010.png" width="384" height="384" alt="Frame 10" loading="lazy"></div><figcaption><b>10</b></figcaption></li>
+          <li class="fr"><div class="sheet"><img src="data/games/akari/instances/1/frame_011.png" width="384" height="384" alt="Frame 11, the solution" loading="lazy"></div><figcaption><b>11</b> answer</figcaption></li>
+        </ol>
+        <figcaption>An Akari video. A bulb lights its row and column up to a
+        black cell, every white cell must be lit, no bulb may light another,
+        and a number counts the bulbs next to it. A cross marks a cell that
+        cannot hold a bulb.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="results" class="page">
+    <div class="spread">
+      <div class="prose">
+        <h2>Results</h2>
+        <p>For every scheme we fine-tune the same video model, LingBot-Video
+        1.3B, with the same recipe and training puzzles, and we repeat the
+        Game of Life runs with Wan2.2-TI2V-5B. Direct prediction generates
+        only the last frame. Every scheme is tested on the same 1,000 puzzles
+        per task, and a puzzle counts as solved when its last generated frame
+        reads back as the solution.</p>
+        <noscript><p>The charts and tables need scripts enabled.</p></noscript>
+      </div>
+      <aside class="aside note note--yellow" aria-label="Margin note">
+        <p class="note-title">Denoising steps</p>
+        <table class="pencil-table schemes">
+          <tr><th><span class="named"><svg class="mk" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><rect x="2.13" y="2.53" width="7.74" height="7.74" fill="#8d8d8d"/></svg>Direct</span></th><td class="steps">40</td></tr>
+          <tr><th><span class="named"><svg class="mk" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><circle cx="6" cy="6.4" r="4.4" fill="#3d64b3"/></svg>Joint</span></th><td class="steps">40</td></tr>
+          <tr><th><span class="named"><svg class="mk" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 1.296L11.002 9.973L0.998 9.973Z" fill="#c65a2e"/></svg>AR</span></th><td class="steps">5 per frame</td></tr>
+        </table>
+        <p class="note-foot">On the puzzle games, AR stops at the first frame
+        that leaves the puzzle unchanged and uses
+        <span data-v="puzzles.ar_nfe_min">35</span> to
+        <span data-v="puzzles.ar_nfe_max">62</span> steps per puzzle on
+        average. Joint generation is told how many frames the solution
+        has.</p>
+      </aside>
+    </div>
+
+    <div class="result" id="results-gol" data-flag="Game of Life">
+      <h3>Game of Life</h3>
+      <p class="prose full">Joint generation predicts the board correctly up
+      to seven frames ahead on at least 97% of test boards, and at ten frames
+      on about 3%, with both video models. AR is correct on at least 97% at
+      every length, and direct prediction solves almost no board beyond two
+      frames. At ten frames, the joint model sampled with 100
+      denoising steps takes twice as many steps in sequence as AR and still
+      solves under 3%.</p>
+      <div class="fig-row">
+        <figure class="printout">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="charts charts--stack" id="c-gol-h"></div>
+          <figcaption>Solve rate on 1,000 test boards by the number of frames
+          predicted.</figcaption>
+        </figure>
+        <figure class="printout">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="charts charts--stack" id="c-gol-steps"></div>
+          <figcaption>Joint generation sampled with 10 to 100 denoising steps,
+          and AR with 5 per frame, on the same 1,000 boards.</figcaption>
+        </figure>
+      </div>
+      <div class="sr"><div id="t-gol-h"></div><div id="t-gol-steps"></div></div>
+    </div>
+
+    <div class="result" id="results-denoising" data-flag="Denoising">
+      <h3>Denoising in joint generation</h3>
+      <p class="prose full">We decode the joint model's estimate of the
+      clean video at every denoising step. The
+      answer is fixed at the same noise level whether the schedule reaches
+      that level after <span data-v="denoising.settle_step_min">3</span> steps
+      or after <span data-v="denoising.settle_step_max">22</span>. Ten frames
+      ahead, the joint model gets the fifth frame right on
+      <span data-v="denoising.gen5">97.8</span>% of boards but the seventh on
+      only <span data-v="denoising.gen7">17.0</span>%. When one frame is
+      replaced at every step by an edited board, noised to that step's level,
+      the next frame takes on at most
+      <span data-v="denoising.followed_max">4.9</span>% of the changes that the
+      rule predicts from the edit. This test indicates that the joint model
+      does not compute a frame by applying the rule to the one before it.</p>
+      <figure class="rollout" data-game="gol" aria-label="Frames generated by the joint and AR models on one Game of Life board">
+        <figcaption>Joint and AR generation on one Game of Life test board,
+        ten frames ahead. Purple outlines mark wrong cells.</figcaption>
+      </figure>
+    </div>
+
+    <div class="result" id="results-puzzles" data-flag="Puzzle games">
+     <div class="spread">
+      <div class="stack">
+        <div class="prose">
+          <h3>Puzzle games</h3>
+          <p>AR solves more puzzles than joint generation on nine of the ten
+          puzzle games. Its mean lead is
+          <span data-v="puzzles.lead.d">8.7</span> points, and more denoising
+          steps do not close the gap. The lead
+          grows with the length of the solution. On the longest Akari and
+          Putteria puzzles, joint generation solves
+          <span data-v="puzzles.by_length.akari.by_bin.joint.7.pct">52.3</span>%
+          and
+          <span data-v="puzzles.by_length.putteria.by_bin.joint.7.pct">59.9</span>%,
+          while AR solves at least
+          <span data-v="puzzles.ar_lowest.pct">88.0</span>% at every length.
+          Joint generation stays slightly ahead of direct prediction on
+          average, by a margin that does not grow with length.</p>
+        </div>
+        <figure class="printout">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="charts charts--stack" id="c-puzzles"></div>
+          <figcaption>The lead of AR over joint generation on the third of
+          each game's 1,000 test puzzles with the shortest solutions and on the
+          third with the longest.</figcaption>
+          <div class="sr" id="t-puzzles"></div>
+        </figure>
+      </div>
+      <div class="aside">
+        <figure class="printout">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="charts charts--stack" id="length-charts"></div>
+          <figcaption>Solve rate by the length of the solution, on all 4,000
+          test puzzles of each game, with 95% intervals.</figcaption>
+          <div class="sr" id="t-length-numbers"></div>
+        </figure>
+      </div>
+     </div>
+      <figure class="compare" aria-label="Frames generated by the joint and AR models on test puzzles of five games">
+        <figcaption>Joint and AR generation on test puzzles of five games.
+        Purple marks the errors.</figcaption>
+      </figure>
+    </div>
+
+    <div class="result" id="results-controls" data-flag="Altered videos">
+     <div class="spread">
+      <div class="prose">
+        <h3>Altered training videos</h3>
+        <p>In the solver's Akari videos, each frame places light bulbs or
+        marks cells that cannot hold one. If a model works out each frame from
+        the ones before it, the order of these frames should matter to it. We
+        train new models on altered videos, with the same puzzles and recipe.
+        Shuffling the frames between the first and the last drops AR from
+        <span data-v="controls.rows.0.ar.pct">93.4</span>% to
+        <span data-v="controls.rows.1.ar.pct">10.7</span>%, while joint
+        generation goes from <span data-v="controls.rows.0.joint.pct">71.6</span>%
+        to <span data-v="controls.rows.1.joint.pct">74.6</span>%. In videos
+        that keep only the frames placing bulbs, putting them in a random order
+        costs AR <span data-v="contrasts.order_ar.d">49.6</span> points and
+        joint generation <span data-v="contrasts.order_joint.d">8.0</span>.</p>
+        <p>The frames in between still help joint generation. Trained on
+        videos that hold copies of the input or noise in their place, it
+        solves <span data-v="controls.rows.4.joint.pct">58.6</span>% and
+        <span data-v="controls.rows.5.joint.pct">56.8</span>%, below direct
+        prediction at <span data-v="controls.direct.pct">66.3</span>%. These
+        frames seem to make the answer easier to predict, but since shuffling
+        them does not hurt joint generation, it does not seem to work them out
+        one after another.</p>
+      </div>
+      <div class="aside">
+        <figure class="printout">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="charts charts--stack" id="c-controls"></div>
+          <figcaption>Solve rate on 1,000 Akari test puzzles after 20k training
+          updates. Each bar is a separately trained model.</figcaption>
+          <div class="sr" id="t-controls"></div>
+        </figure>
+      </div>
+     </div>
+    </div>
+  </section>
+
+  <section id="dataset" class="page">
+    <div class="spread">
+      <div class="prose">
+        <h2>The dataset</h2>
+        <p>The puzzle videos come from a dataset of about 3.3 million solution
+        videos for 50 puzzle games and for Sudoku with extra rules. Every frame
+        of a video reads back as a board state that can be checked, and new
+        games can be added to the pipeline.</p>
+      </div>
+      <aside class="aside note note--orange" aria-label="Size of the dataset">
+        <p class="note-title">Size</p>
+        <table class="pencil-table sizes">
+          <tr><th>Puzzle games</th><td>50 games</td><td class="n">about 1.46 million videos</td></tr>
+          <tr><th>Sudoku with extra rules</th><td>29 rules</td><td class="n">about 1.86 million videos</td></tr>
+        </table>
+        <p class="note-foot">One pipeline generates and solves every puzzle
+        and renders every frame.</p>
+      </aside>
+    </div>
+
+    <div class="part" id="dataset-games" data-flag="Puzzle games">
+      <h3>Puzzle games</h3>
+      <p class="prose full">The first set holds 50 puzzle games, each with
+      its own solving techniques.</p>
+      <figure class="fig-wide">
+        <iframe class="fig-frame fig-explorer" id="explorer"
+          src="figures/explorer/explorer.html" title="The 50 puzzle games"
+          loading="lazy"></iframe>
+      </figure>
+    </div>
+
+    <div class="part" id="sudoku" data-flag="Sudoku">
+      <h3>Sudoku with extra rules</h3>
+      <p class="prose full">The second set holds 9×9 Sudoku with up to two
+      of 29 extra rules, such as killer cages, arrows, thermometers and Kropki
+      dots, drawn on the board and stated in the prompt.</p>
+      <figure class="fig-wide">
+        <iframe class="fig-frame fig-sudoku" id="sudoku-fig"
+          src="figures/sudoku/sudoku.html" title="Sudoku with extra rules"
+          loading="lazy"></iframe>
+        <figcaption>Solution videos for each extra rule and for each pair of
+        rules in the data.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="conclusion" class="page">
+    <div class="prose full">
+      <h2>Conclusion</h2>
+      <p>The frames of a generated video are commonly taken to be the steps
+      of a solution. A model that denoises the whole video jointly does not
+      compute them in that order. Each of its denoising steps is trained
+      toward the complete solution, so added steps sharpen a single answer.
+      An AR model conditions each block of frames on the blocks already
+      generated, and so builds on their computation.</p>
+      <p>With the video models and training data held fixed, joint
+      generation fails ten frames ahead on Game of Life, even with more
+      denoising steps, and on the puzzle games the lead of AR grows as
+      solutions get longer. Video models used to solve problems should
+      therefore generate the solution in order, and each block should be
+      small enough that the network can compute the frames it contains.</p>
+    </div>
+  </section>
+
+  <section id="bibtex" class="page">
+    <h2>BibTeX</h2>
+    <figure class="printout bibtex">
+      <span class="tape" aria-hidden="true"></span>
+      <button class="copy" type="button">Copy</button>
+      <pre><code>@misc{acuaviva2026chain,
+  title  = {Chain of Frames Requires Autoregressive Generation},
+  author = {Acuaviva, Pablo and Stapf, Sebastian and
+            Davtyan, Aram and Favaro, Paolo},
+  year   = {2026}
+}</code></pre>
+    </figure>
+  </section>
+
+</main>
+
+<footer class="page">
+  <p>Pablo Acuaviva, Aram Davtyan and Sebastian Stapf were supported by SNSF Grant 10001278.</p>
+</footer>
+
+<script type="module" src="assets/film.js"></script>
+<script type="module" src="assets/nav.js"></script>
+<script type="module" src="assets/results.js"></script>
+<script type="module" src="assets/compare.js"></script>
+<script>
+  for (const b of document.querySelectorAll(".bibtex .copy"))
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(b.parentElement.querySelector("code").textContent);
+        b.textContent = "Copied";
+      } catch { b.textContent = "Select and copy"; }
+      setTimeout(() => { b.textContent = "Copy"; }, 1600);
+    });
+  window.addEventListener("message", (e) => {
+    const h = e.data && e.data.figureHeight;
+    if (typeof h !== "number") return;
+    for (const frame of document.querySelectorAll("iframe.fig-frame"))
+      if (frame.contentWindow === e.source || frame.getAttribute("src").includes(`/${e.data.figure}/`))
+        frame.style.height = `${h + 16}px`;
+  });
+</script>
+
+</body>
+</html>

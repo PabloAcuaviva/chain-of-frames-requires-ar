@@ -1,0 +1,61 @@
+{
+  "game": "putteria",
+  "rules": {
+    "objective": "Place one area number in one cell of every room.",
+    "rules": [
+      "The placed number is the area of its room.",
+      "Placed numbers may not touch orthogonally.",
+      "Equal placed numbers may not share a row or column.",
+      "A dark cross is an immutable cell where no number may be placed.",
+      "A small gray dot is reasoning-only exclusion memory; it is not part of the completed native answer."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "placed_peer_exclusion",
+      "title": "Placed-number exclusion",
+      "summary": "Exclude a cell that conflicts directly with an already placed number.",
+      "when": "After placing a room number, inspect orthogonal neighbors and equal-area cells on the same row or column.",
+      "why": "A conflicting cell cannot be the selection of its own unresolved room.",
+      "in_this_case": "The placed 2 at r2c3 conflicts with r1c3 by orthogonal adjacency, so r1c3 cannot contain its room number.",
+      "images": true
+    },
+    {
+      "technique_id": "region_single",
+      "title": "Region single",
+      "summary": "Place a room number in its sole remaining candidate cell.",
+      "when": "Look for an unresolved room with only one non-cross, non-excluded cell.",
+      "why": "Every room needs exactly one number, so its last candidate is forced.",
+      "in_this_case": "Room 3 has only r2c3 left, so place its area number 2 there.",
+      "images": true
+    },
+    {
+      "technique_id": "equal_area_line_lock",
+      "title": "Equal-area line lock",
+      "summary": "Reserve one row or column for an equal-area room and exclude its peers.",
+      "when": "Look for a room whose remaining candidates all lie on one row or column.",
+      "why": "Its area number must occupy that line, so no equal-area room may use it.",
+      "in_this_case": "Every candidate of area-3 room 3 lies in row 3. That room must occupy the line, so the equal-area candidate at r3c4 is excluded.",
+      "images": true
+    },
+    {
+      "technique_id": "room_support_exclusion",
+      "title": "Room-support exclusion",
+      "summary": "Reject a target that would eliminate every candidate of another room.",
+      "when": "Test whether one target conflicts directly with every current candidate of another unresolved room.",
+      "why": "Keeping the target would leave the witness room with nowhere to place its required number.",
+      "in_this_case": "Selecting r4c4 would conflict directly with every candidate (r4c5, r5c4) of room 6. That room must retain a number, so exclude r4c4.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 18
+    },
+    {
+      "id": 1,
+      "frames": 21
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "game": "firefly",
+  "rules": {
+    "objective": "Draw orthogonal beams connecting all fireflies into one connected network.",
+    "rules": [
+      "Exactly one beam leaves every firefly through its black directional dot.",
+      "Every beam ends at a firefly through a side other than its black dot; returning to its own source is allowed.",
+      "Away from fireflies, beams cannot stop, branch or cross. An edge belongs to only one beam.",
+      "A numbered firefly specifies the exact number of right-angle turns in its outgoing beam; a blank firefly has no turn-count constraint.",
+      "All fireflies and beams must belong to one connected network. Several beams may meet a firefly through different non-dot sides."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "local_line_propagation",
+      "title": "Local Line Propagation",
+      "summary": "Apply dot direction, zero-turn travel, and ordinary-point degree consequences.",
+      "when": "Draw every firefly's dot edge. A zero clue then continues straight until its endpoint and excludes side turns. At an ordinary point, a used beam must leave through one remaining arm, while two drawn arms exclude every surplus arm.",
+      "why": "Every firefly emits exactly one beam through its dot, and every ordinary lattice point has beam degree zero or two. A zero clue cannot spend a turn, so its whole outgoing route is straight.",
+      "in_this_case": "The zero clue no turn rule applies directly to r2c4\u2013r3c4, so mark it \u00d7.",
+      "images": true
+    },
+    {
+      "technique_id": "numbered_path_consensus",
+      "title": "Numbered Path Consensus",
+      "summary": "Keep only the next edges shared by every direct numbered route.",
+      "when": "Trace the selected prefix from a 1- or 2-turn firefly, then enumerate its immediately feasible simple routes to legal firefly endpoints. Draw a unique shared next edge and exclude frontier arms used by no route.",
+      "why": "The outgoing beam must complete one of those direct routes with the exact clue count. Any frontier decision shared by all alternatives is therefore mandatory without assuming a full solution.",
+      "in_this_case": "From r3c4, all 1 feasible 1-turn routes agree on the frontier decision at r3c5\u2013r3c6; their legal endpoints are r1c5, so mark it \u00d7.",
+      "images": true
+    },
+    {
+      "technique_id": "connectivity_cut",
+      "title": "Connectivity Cut",
+      "summary": "Preserve the only possible connection between firefly groups.",
+      "when": "In the graph of drawn and still-possible edges, test an undecided edge. Draw it when deleting it separates required fireflies, or exclude it when drawing it would immediately saturate points and seal a proper firefly-bearing component.",
+      "why": "The completed beam network must connect every firefly. A sole bridge across a required cut cannot be omitted, and an edge that closes off a proper component cannot be drawn.",
+      "in_this_case": "Deleting r3c3\u2013r4c3 separates fireflies r1c1, r2c2 from r2c1, r2c5, r4c1, r4c3, r4c4, r4c5, r5c2, r6c6 in the possible graph, so draw that beam.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 57
+    }
+  ]
+}

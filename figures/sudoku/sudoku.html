@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoku variants</title>
+<link rel="stylesheet" href="../../assets/materials.css">
+<link rel="stylesheet" href="sudoku.css">
+</head>
+<body>
+  <div class="app">
+    <section class="chart-note note note--orange" aria-labelledby="chart-title">
+      <h3 class="note-title" id="chart-title">Extra rules</h3>
+      <button class="std" id="std" aria-pressed="false">
+        <span class="box" aria-hidden="true"></span>Standard Sudoku, no extra rule</button>
+      <div class="chartwrap">
+        <div class="chart" id="chart" role="group"
+          aria-label="Rules and pairs of rules; use the arrow keys to move"></div>
+      </div>
+      <p class="hover" id="hover" aria-hidden="true">&nbsp;</p>
+      <div class="pickers">
+        <label>first rule <select id="pick-a"></select></label>
+        <label>second rule <select id="pick-b"></select></label>
+      </div>
+      <ul class="key" id="key"></ul>
+    </section>
+
+    <section class="board-pane">
+      <header class="board-head">
+        <div>
+          <h3 id="fam-title">—</h3>
+          <p class="sub" id="fam-sub"></p>
+        </div>
+        <div class="head-right">
+          <div class="cells" id="examples" role="group" aria-label="Example"></div>
+          <button id="btn-gap" class="toggle" aria-pressed="false"
+            title="Draw the frame with its cells pulled apart">
+            <span class="box" aria-hidden="true"></span>pull cells apart</button>
+        </div>
+      </header>
+      <div class="printwrap">
+        <div class="imgbox" id="imgbox">
+          <div class="imginner" id="imginner">
+            <img id="frame-img" alt="" width="384" height="384">
+            <div id="hover-box" hidden></div>
+          </div>
+        </div>
+      </div>
+      <p class="slotread" id="slot-read" aria-hidden="true">&nbsp;</p>
+      <p class="steplabel" id="step-label" aria-live="polite">&nbsp;</p>
+      <ul class="marks">
+        <li><span class="mk mk--placed"></span>digit placed in this frame</li>
+      </ul>
+      <div class="transport note note--sky">
+        <div class="buttons">
+          <button id="prev" aria-label="Previous frame">prev</button>
+          <button id="play" class="primary">play</button>
+          <button id="next" aria-label="Next frame">next</button>
+        </div>
+        <div class="timeline" id="timeline" tabindex="0" role="group"
+          aria-label="Frame timeline; use the arrow keys to move"></div>
+      </div>
+    </section>
+
+    <section class="rules-note note note--lime" aria-label="Rules">
+      <p class="goal" id="goal"></p>
+      <ol class="rules" id="rules"></ol>
+      <ul class="legend-lines" id="legend"></ul>
+    </section>
+  </div>
+  <script type="module" src="sudoku.js"></script>
+</body>
+</html>

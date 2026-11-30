@@ -1,0 +1,61 @@
+{
+  "game": "yinyang",
+  "rules": {
+    "objective": "Color every cell white or black so both colors stay connected and every 2\u00d72 block has a valid pattern.",
+    "rules": [
+      "Every cell is either white or black, and given colors stay fixed.",
+      "All white cells form one nonempty orthogonally connected region.",
+      "All black cells form one nonempty orthogonally connected region.",
+      "No 2\u00d72 block may be entirely one color.",
+      "No 2\u00d72 block may alternate colors like a checkerboard, with equal colors only on the diagonals."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "monochrome_2x2_completion",
+      "title": "Monochrome 2\u00d72 Completion",
+      "summary": "Give the fourth cell the opposite color.",
+      "when": "A 2\u00d72 block has exactly one undecided cell and its other three cells all have the same color.",
+      "why": "Yin-Yang forbids a monochrome 2\u00d72 block, so the remaining cell must take the opposite color.",
+      "in_this_case": "In block {r1c4, r1c5, r2c4, r2c5}, three cells are black, so mark r2c4 white.",
+      "images": true
+    },
+    {
+      "technique_id": "checkerboard_2x2_prevention",
+      "title": "Checkerboard 2\u00d72 Prevention",
+      "summary": "Break an almost-complete alternating 2\u00d72.",
+      "when": "A 2\u00d72 block has exactly one undecided corner, and the three decided corners alternate like a checkerboard.",
+      "why": "The last cell cannot match its diagonal counterpart because that would complete the forbidden checkerboard; it must take the opposite color.",
+      "in_this_case": "In block {r2c3, r2c4, r3c3, r3c4}, r2c3 cannot match its diagonal counterpart r3c4; mark it white.",
+      "images": true
+    },
+    {
+      "technique_id": "boundary_transition_limit",
+      "title": "Boundary Transition Limit",
+      "summary": "Keep the outer boundary within two color transitions.",
+      "when": "For one undecided perimeter cell, compare both immediate colors while leaving every other undecided perimeter cell free. Only one color has a cyclic completion with at most two transitions.",
+      "why": "Two connected Yin-Yang colors meet the outer boundary in at most two transitions. A candidate that already forces more cannot belong to any valid completion.",
+      "in_this_case": "At perimeter cell r1c2, white needs 4 transitions and black needs 2 transitions; only black stays within two transitions.",
+      "images": true
+    },
+    {
+      "technique_id": "connectivity_bridge",
+      "title": "Connectivity Bridge",
+      "summary": "Color a cell that is the only remaining connection.",
+      "when": "Removing one undecided cell from a color's possible-cell graph separates decided cells of that color into multiple components.",
+      "why": "Every cell of each color must be orthogonally connected. The cut cell must take that color or the witnessed components can never join.",
+      "in_this_case": "Without r2c3, decided black witnesses {r2c2, r3c4} lie in 2 separated possible components, so mark r2c3 black.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 6
+    },
+    {
+      "id": 1,
+      "frames": 6
+    }
+  ]
+}

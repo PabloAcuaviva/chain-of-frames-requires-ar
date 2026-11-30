@@ -1,0 +1,56 @@
+{
+  "game": "starbattle",
+  "rules": {
+    "objective": "Place the puzzle's fixed number of stars in every row, column, and outlined region.",
+    "rules": [
+      "Every row contains exactly the stated number of stars.",
+      "Every column contains exactly the stated number of stars.",
+      "Every outlined region contains exactly the stated number of stars.",
+      "Two stars may not touch, even diagonally."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "unit_quota",
+      "title": "Unit Quota",
+      "summary": "Use a row, column, or region's exact remaining star count to place every remaining star or exclude every surplus candidate.",
+      "when": "Count the stars already placed in one row, column, or region and compare its remaining quota with its feasible cells. If no star is still needed, mark every feasible cell X. If the counts are equal, place a star in every feasible cell.",
+      "why": "Every unit must contain exactly the common quota. An additional star after saturation would exceed it, while omitting any cell when all remaining candidates are required would leave the quota unreachable.",
+      "in_this_case": "Region 7 still needs one star and r7c6 is its only feasible cell. Therefore r7c6 must contain a star.",
+      "images": true
+    },
+    {
+      "technique_id": "unit_arrangement_consensus",
+      "title": "Unit Arrangement Consensus",
+      "summary": "Compare every non-touching way to finish one unit and keep any star, exclusion, or exterior block shared by all arrangements.",
+      "when": "For one row, column, or region, enumerate its internally non-touching placements of the remaining stars over feasible cells. Use a cell chosen by every arrangement, unused by every arrangement, or blocked by every arrangement.",
+      "why": "The true completion must use one of the legal arrangements for the unit. A fact common to all of them cannot be reversed without making that unit impossible or violating the no-touch rule.",
+      "in_this_case": "Region 5 needs one star and has only two legal positions, r5c7 and r5c8. Both positions touch r4c7, so r4c7 is blocked in every legal arrangement and must be marked X.",
+      "images": true
+    },
+    {
+      "technique_id": "container_overlap",
+      "title": "Container Overlap",
+      "summary": "Match equal star totals between a contiguous row or column band and the regions contained by it, then exclude the surplus side.",
+      "when": "A band of consecutive rows or columns contains exactly the same number of whole regions as lines, or is covered by exactly that many regions. Compare their equal fixed star totals and mark cells outside the required overlap X.",
+      "why": "The selected lines and regions each contribute the same exact number of stars. Once that total must be realized in their overlap, a star on the surplus side would force one container to exceed its quota.",
+      "in_this_case": "Region 1 lies entirely in row 1 and both require exactly one star. Region 1 occupies r1c1 through r1c6, so row 1's star must be inside those cells. The surplus cells r1c7 and r1c8 are therefore non-stars; this frame marks r1c7 X.",
+      "images": true
+    },
+    {
+      "technique_id": "paired_unit_arrangement_consensus",
+      "title": "Paired-Unit Arrangement Consensus",
+      "summary": "Combine two nearby units' remaining quotas and keep facts shared by every jointly non-touching placement.",
+      "when": "Use two consecutive rows, two consecutive columns, or two touching regions with a bounded combined area. Enumerate placements satisfying both remaining quotas and the no-touch rule, then use unanimous stars, unused internal cells, or cells blocked by every joint arrangement.",
+      "why": "Any valid solution must realize one of the joint placements. If every placement blocks an exterior cell or agrees on an internal cell, the opposite value is incompatible with at least one quota or with the no-touch rule.",
+      "in_this_case": "Rows 8 and 9 each still need two stars. Across their three legal joint arrangements, row 8 always places a star in r8c1, r8c2, or r8c3. Each of those cells touches r7c2, so r7c2 is blocked in every arrangement and must be marked X.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 75
+    }
+  ]
+}

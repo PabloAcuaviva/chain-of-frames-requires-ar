@@ -1,0 +1,78 @@
+{
+  "game": "fillomino",
+  "rules": {
+    "objective": "Fill the grid with numbers so that every connected region has the size indicated by its number.",
+    "rules": [
+      "Every cell must contain a positive integer.",
+      "Orthogonally connected cells containing the same number form one region, and that region must contain exactly that many cells.",
+      "Two separate regions with the same number may not share an orthogonal edge.",
+      "Given numbers are fixed and may belong to the same completed region."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "completed_region_boundary",
+      "title": "Completed Region Boundary",
+      "summary": "Seal an exact-size number region from every outside cell.",
+      "when": "A connected component carrying value n already contains exactly n cells and still has an undecided frontier edge.",
+      "why": "Adding any cell would make the component larger than n, so every remaining frontier edge must be a region boundary.",
+      "in_this_case": "The 1-component at r1c3 already has 1 cell, so mark the edge between r1c3 and r2c3 as a boundary.",
+      "images": true
+    },
+    {
+      "technique_id": "single_exit_growth",
+      "title": "Single-Exit Growth",
+      "summary": "Extend an unfinished region through its only possible exit.",
+      "when": "An incomplete numbered component has exactly one adjacent undecided cell that can still join it without a local contradiction.",
+      "why": "The final region must be connected and reach its stated size. With one eligible exit, that cell necessarily has the region's value.",
+      "in_this_case": "The 2-component at r3c4 has only one eligible exit, so set r2c4 to 2.",
+      "images": true
+    },
+    {
+      "technique_id": "closed_singleton_hole",
+      "title": "Closed Singleton Hole",
+      "summary": "Write 1 in a one-cell basin that is closed on every side.",
+      "when": "One undecided cell is isolated from every neighboring cell by the board edge or already proved region boundaries.",
+      "why": "The cell cannot join any outside region, so it forms a region by itself. A one-cell Fillomino region must carry value 1.",
+      "in_this_case": "The one-cell basin at r1c2 is closed on every side, so it is a size-1 region; therefore set r1c2 to 1.",
+      "images": true
+    },
+    {
+      "technique_id": "unique_completion_growth",
+      "title": "Unique Completion Growth",
+      "summary": "Fill a cell from the component's only complete footprint.",
+      "when": "An incomplete component has at least two frontier choices, but only one locally valid connected set reaches its stated size.",
+      "why": "Every solution must realize a valid full footprint for the component. When exactly one footprint survives, every cell in it is forced.",
+      "in_this_case": "The 6-component has exactly one way to add its remaining cells: r3c1, r4c3; therefore set r3c1 to 6.",
+      "images": true
+    },
+    {
+      "technique_id": "oversize_merge_boundary",
+      "title": "Oversize Merge Boundary",
+      "summary": "Block a cell that would join equal components into an oversize region.",
+      "when": "One undecided cell touches at least two components of the same value, and joining them through that cell would exceed the value.",
+      "why": "Equal adjacent values form one region. If the joined component would be too large, at least the target edge must remain a boundary.",
+      "in_this_case": "Using r2c3 would join 2 components into 6 cells, exceeding value 4, so mark the edge between r2c3 and r3c3 as a boundary.",
+      "images": true
+    },
+    {
+      "technique_id": "completion_intersection",
+      "title": "Completion Intersection",
+      "summary": "Fill a cell shared by several alternative component shapes.",
+      "when": "An incomplete component has two or more locally valid connected completions and every completion contains the same undecided cell.",
+      "why": "The final component must choose one of the valid shapes. A cell present in all of them belongs to the component regardless of which shape is chosen.",
+      "in_this_case": "All 3 completions of the 8-component share r2c3, r3c3; therefore set r2c3 to 8.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 26
+    },
+    {
+      "id": 1,
+      "frames": 24
+    }
+  ]
+}

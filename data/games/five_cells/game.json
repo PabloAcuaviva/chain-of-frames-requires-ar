@@ -1,0 +1,77 @@
+{
+  "game": "five_cells",
+  "rules": {
+    "objective": "Draw boundaries that partition the entire board into regions of exactly five cells.",
+    "rules": [
+      "Every region must contain exactly five orthogonally connected cells.",
+      "A number in a cell gives the exact number of that cell's four sides that are region boundaries.",
+      "The outer edge of the board is a region boundary and counts toward any adjacent clue."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "clue_counting",
+      "title": "Clue Counting",
+      "summary": "Use a clue's exact boundary count to decide all of its remaining incident edges.",
+      "when": "Compare a clue with its already proved boundary edges and unknown incident edges. If the boundary quota is already met, every unknown edge is open. If every unknown edge is needed to reach the quota, every one is a boundary.",
+      "why": "A clue states the exact number of region boundaries touching its cell. Once the count is fixed, any opposite choice on a remaining edge would make that exact count impossible.",
+      "in_this_case": "The clue 2 at r2c5 already has boundaries on its left and right, so its boundary count is complete. The only undecided edge is the one between r2c5 and r3c5; making it another boundary would exceed the clue, so that edge must be open.",
+      "images": true
+    },
+    {
+      "technique_id": "region_size_cap",
+      "title": "Region Size Cap",
+      "summary": "Prevent proved-open components from growing beyond the required five cells.",
+      "when": "Inspect an unknown edge between two proved-open components. Draw a boundary if opening it would create more than five cells. When a component already has five cells, draw every still-unknown edge around it.",
+      "why": "Every final region contains exactly five cells. Merging past five is impossible, and a complete five-cell component cannot legally absorb another cell.",
+      "in_this_case": "The open cells r2c1, r3c1, and r3c2 already form one three-cell component. The cells r2c2, r2c3, and r3c3 form another. Opening the edge between r2c1 and r2c2 would merge them into a six-cell region, but every region must contain exactly five cells. That edge must therefore be a boundary.",
+      "images": true
+    },
+    {
+      "technique_id": "sole_growth_target",
+      "title": "Sole Growth Target",
+      "summary": "Join an incomplete component to its only remaining feasible neighbouring component.",
+      "when": "A proved-open component has fewer than five cells and only one neighbouring component can still be joined without exceeding five. Open every contact edge between those two components.",
+      "why": "The incomplete component must eventually reach five cells. If exactly one neighbouring component can supply the missing cells, separating that sole target would leave no valid completion.",
+      "in_this_case": "The component containing r1c1 is still smaller than five cells, and r1c2 is the only neighbouring component it can still join. Closing the edge between them would leave r1c1 with no possible way to reach five cells, so the edge must be open.",
+      "images": true
+    },
+    {
+      "technique_id": "boundary_continuation",
+      "title": "Boundary Continuation",
+      "summary": "Complete the only locally consistent edge state at an interior four-way vertex.",
+      "when": "At an interior vertex, one boundary and two open edges force the fourth edge to continue the boundary. Three open edges instead force the fourth edge open.",
+      "why": "A region boundary cannot terminate as a dangling segment at an interior vertex, and four cells already connected around three sides cannot be split by the remaining direct adjacency.",
+      "in_this_case": "At the interior corner shared by r4c3, r4c4, r5c3, and r5c4, one incident edge is already a boundary and two are open. If the last edge, between r4c3 and r5c3, were also open, the existing boundary would end at that corner. Therefore, the last edge must continue the boundary.",
+      "images": true
+    },
+    {
+      "technique_id": "adjacent_clue_region_limit",
+      "title": "Adjacent Clue Region Limit",
+      "summary": "Use the lower bound implied by two adjacent clues to reject or complete a shared region.",
+      "when": "Compare two adjacent clue cells. If opening their shared edge would force their common region to contain more than five cells, draw a boundary. A proved-open 3/3 pair already forms a complete two-cell core whose remaining perimeter is forced closed.",
+      "why": "The two clue values impose a minimum common-region size. A lower bound above five contradicts the game rule; in the special 3/3 case the remaining incident-boundary requirements fix the pair's perimeter.",
+      "in_this_case": "The adjacent clue-1 cells r3c2 and r4c2 would belong to one region if their shared edge were open. Their two boundary counts would then force that common region to contain at least six cells, which is impossible for a five-cell region. Their shared edge must be a boundary.",
+      "images": true
+    },
+    {
+      "technique_id": "equivalent_clue_edges",
+      "title": "Equivalent Clue Edges",
+      "summary": "Treat two clue edges as equivalent when their neighbouring cells are already in one proved-open component.",
+      "when": "Two neighbours of one clue are connected by proved-open paths, so the clue cannot separate one from the clue cell while joining the other. Apply the clue's remaining boundary count to decide the two edges together.",
+      "why": "Cells already proved to share a region must remain on the same side of the clue's boundary decision. The two incident edges therefore have equal state, and exact clue counting can force both open or both boundary.",
+      "in_this_case": "The left neighbour r4c1 and lower neighbour r5c2 of clue r4c2 are already connected through r5c1. The clue therefore cannot join one of them while separating the other: its left and lower edges must have the same status. The clue 3 can only be satisfied when both are boundaries, so both edges are drawn.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 30
+    },
+    {
+      "id": 1,
+      "frames": 30
+    }
+  ]
+}

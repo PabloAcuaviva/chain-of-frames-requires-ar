@@ -1,0 +1,105 @@
+{
+  "game": "nurikabe",
+  "rules": {
+    "objective": "Mark cells as land or water to form correctly sized clue islands within one connected water wall.",
+    "rules": [
+      "Every orthogonally connected land island contains exactly one clue.",
+      "A clue gives the total number of cells in its land island.",
+      "All water cells must form one orthogonally connected component.",
+      "No 2x2 block may consist entirely of water."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "completed_island_boundary",
+      "title": "Completed Island Boundary",
+      "summary": "Shade every undecided cell touching a completed island.",
+      "when": "A clue-bearing land component already contains exactly the number of cells stated by its clue.",
+      "why": "Any additional adjacent land cell would make that island larger than its clue, so every undecided orthogonal neighbor is water.",
+      "in_this_case": "The clue at r1c1 is 1 and its island already has that size, so r2c1 must be water.",
+      "images": true
+    },
+    {
+      "technique_id": "island_separation",
+      "title": "Island Separation",
+      "summary": "Shade a cell that would join two numbered islands.",
+      "when": "An undecided cell touches two distinct confirmed-land components that already contain different clues.",
+      "why": "Making the cell land would merge two clues into one island, which Nurikabe forbids.",
+      "in_this_case": "Making r2c4 land would join the numbered islands at r1c4, r3c4, so shade it.",
+      "images": true
+    },
+    {
+      "technique_id": "sole_frontier_extension",
+      "title": "Sole Frontier Extension",
+      "summary": "Grow an incomplete island through its only legal exit.",
+      "when": "A clue island is smaller than its clue and has exactly one immediately legal undecided frontier cell.",
+      "why": "The island must still grow, and every first growth step must cross its current frontier, so the sole legal cell is land.",
+      "in_this_case": "The clue-2 island at r1c4 still needs 1 cell(s), and r1c3 is its only legal first step, so mark it land.",
+      "images": true
+    },
+    {
+      "technique_id": "pool_avoidance",
+      "title": "Pool Avoidance",
+      "summary": "Mark the fourth cell land when a 2x2 block has three waters.",
+      "when": "Three cells of one 2x2 block are confirmed water and the fourth is undecided.",
+      "why": "The fourth cell cannot be water because Nurikabe forbids a 2x2 water pool.",
+      "in_this_case": "In the 2x2 block r4c2, r4c3, r5c2, r5c3, three cells are water, so r5c2 must be land.",
+      "images": true
+    },
+    {
+      "technique_id": "hidden_island_expansion",
+      "title": "Hidden Island Expansion",
+      "summary": "Mark a cell shared by every feasible relaxed island shape.",
+      "when": "Every connected completion of an incomplete clue island to its target size contains the same undecided cell.",
+      "why": "Every actual island completion is one of those relaxed shapes. A cell in their intersection must therefore be land.",
+      "in_this_case": "All 4 relaxed completions of the clue-4 island at r6c6 contain r6c5, so mark it land.",
+      "images": true
+    },
+    {
+      "technique_id": "island_continuity",
+      "title": "Island Continuity",
+      "summary": "Continue unnumbered land through its only legal exit.",
+      "when": "A confirmed-land component without a clue has exactly one immediately legal undecided frontier cell.",
+      "why": "Every final land component must belong to one numbered island. The unnumbered component must continue through its sole legal exit.",
+      "in_this_case": "The unnumbered land component r1c3 can continue only through r1c4, so mark it land.",
+      "images": true
+    },
+    {
+      "technique_id": "unreachable_cell_water",
+      "title": "Unreachable Cell Water",
+      "summary": "Shade a cell that no island can reach within its capacity.",
+      "when": "For every clue island, even an optimistic shortest connection to an undecided cell needs more new cells than that island has remaining.",
+      "why": "The optimistic bound can only undercount the needed land. If it already exceeds every remaining capacity, the cell cannot be land.",
+      "in_this_case": "No clue can reach r3c1 within capacity (r1c1: needs 2 with 1 left, r2c5: needs 7 with 4 left, r4c6: needs 6 with 5 left, r6c4: needs 6 with 1 left), so mark it water.",
+      "images": true
+    },
+    {
+      "technique_id": "water_connectivity_bridge",
+      "title": "Water Connectivity Bridge",
+      "summary": "Shade a cut cell needed to join confirmed water.",
+      "when": "Removing one undecided cell from the possible-water graph separates confirmed-water witnesses into different components.",
+      "why": "All water must form one orthogonal component. The cut cell must be water or those witnesses can never reconnect.",
+      "in_this_case": "Removing r2c5 separates confirmed water at r4c1, r1c5, so r2c5 must be water.",
+      "images": true
+    },
+    {
+      "technique_id": "single_cell_contradiction",
+      "title": "Single-Cell Contradiction",
+      "summary": "Choose the opposite status when one assumption provably fails.",
+      "when": "Temporarily assigning one undecided cell and applying the reviewed direct deductions reaches an explicit rule contradiction.",
+      "why": "A valid completion cannot contain an assumption that entails a rule violation, so the target must have the opposite status.",
+      "in_this_case": "Assume r1c5 is land. The direct branch applies Island Separation to mark r1c6 water, then reaches Nurikabe confirmed water can no longer connect, so r1c5 must be water.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 30
+    },
+    {
+      "id": 1,
+      "frames": 32
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "game": "country_road",
+  "rules": {
+    "objective": "Draw one loop through orthogonally adjacent cell centres, visiting every region exactly once.",
+    "rules": [
+      "The loop cannot branch, cross itself, or revisit a cell. Some cells may remain unused.",
+      "The loop must enter and leave every region once, forming one continuous passage inside it.",
+      "A number gives the exact number of visited cells in its region. The cell displaying the number need not be visited.",
+      "Two unused cells cannot share a side across a region border."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "regional_count",
+      "title": "Regional counts",
+      "summary": "Use a region's exact visit or internal-segment count.",
+      "when": "A numbered region needs q visited cells and q\u22121 internal segments. Compare each quota with the already fixed and still possible members.",
+      "why": "A single passage through q cells has q\u22121 internal segments. When a quota is met, every other member is excluded; when every remaining member is needed, each must be included. An unnumbered region still needs at least one visit.",
+      "in_this_case": "The region at r1c1 needs exactly 3 visited cells; 0 are already fixed and 3 remain possible. r1c1 must be visited.",
+      "images": true
+    },
+    {
+      "technique_id": "cell_degree",
+      "title": "Cell degree",
+      "summary": "Keep exactly two connections at every visited cell.",
+      "when": "A visited cell already has two lines, has only two possible connections, or an undecided cell has fewer than two possible connections.",
+      "why": "The loop cannot branch or end. A visited cell uses exactly two incident connections; an unused cell uses none. These local counts determine a remaining connection or rule out visiting the cell.",
+      "in_this_case": "r1c1 has fewer than two possible connections, so the loop cannot pass through it. r1c1 must be unused.",
+      "images": true
+    },
+    {
+      "technique_id": "border_coverage",
+      "title": "Border coverage",
+      "summary": "Visit the neighbor of an unused cell across a border.",
+      "when": "One endpoint of a side shared by different regions is known to be unused.",
+      "why": "Country Road forbids two unused cells touching across a region boundary. Once one endpoint is unused, the other must be visited. This does not require the loop to cross that particular border.",
+      "in_this_case": "r4c1 is unused. Its neighbor across the region border must be visited because both cannot be unused. r3c1 must be visited.",
+      "images": true
+    },
+    {
+      "technique_id": "region_entry_exit",
+      "title": "Region entry and exit",
+      "summary": "Use exactly two crossings of every region boundary.",
+      "when": "A region already has two crossings or only two are still possible. With at least three regions, having only two possible neighboring regions also forces one crossing to each.",
+      "why": "The loop visits every region in one continuous passage: it enters once and exits once. Returning to the same neighboring region would isolate those two regions from the rest, except on a board containing exactly two regions.",
+      "in_this_case": "The region at r1c5 can connect to only two neighboring regions. The loop must use one crossing to each to visit all regions. Draw the connection between r1c4 and r1c5.",
+      "images": true
+    },
+    {
+      "technique_id": "premature_loop",
+      "title": "Avoid a premature loop",
+      "summary": "Keep a path open until all required visits can join the loop.",
+      "when": "An undecided connection joins the two ends of one drawn path, while a required cell, an unmet region count, or an unvisited region remains outside that path.",
+      "why": "Closing that path uses both connections at every cell of the resulting cycle. Adding the missing visits would then require a branch or a second loop, so the closing connection must be excluded.",
+      "in_this_case": "This connection would close the existing path into a loop while another required visit remains outside it. In particular, r1c3 must still be visited. Exclude the connection between r3c3 and r3c4.",
+      "images": true
+    },
+    {
+      "technique_id": "regional_connectivity",
+      "title": "Regional connectivity",
+      "summary": "Preserve the connections needed for a single regional passage.",
+      "when": "Known unused cells or excluded segments separate a region into components. Inspect whether a component, a connecting cell, or a bridge edge is necessary to contain all required visits and satisfy the count.",
+      "why": "All visited cells in a region must belong to one connected passage. A component lacking enough cells or missing a required visit cannot contain it. A connecting cell or edge is necessary when every component separated by that cut fails those requirements.",
+      "in_this_case": "Without r1c1, the remaining cells of the region at r1c1 separate into groups of sizes 4, 4. No group can contain exactly 6 visited cells and all the already required cells in one passage. r1c1 must be visited.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 50
+    },
+    {
+      "id": 1,
+      "frames": 57
+    }
+  ]
+}

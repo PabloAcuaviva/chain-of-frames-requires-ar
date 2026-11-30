@@ -1,0 +1,69 @@
+{
+  "game": "yajilin",
+  "rules": {
+    "objective": "Shade cells according to the arrow clues and draw one loop through every remaining playable cell.",
+    "rules": [
+      "An arrow clue gives the number of black cells strictly beyond it in the indicated direction.",
+      "Clue cells are never black and are not part of the loop.",
+      "Black cells may not share an orthogonal edge.",
+      "Every other cell is visited by one non-empty orthogonal loop that does not cross or branch."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "clue_ray_consensus",
+      "title": "Clue-Ray Consensus",
+      "summary": "Decide a cell shared by every feasible placement on one clue ray.",
+      "when": "A directional clue's remaining ray admits one or more exact-count, nonadjacent black-cell placements, and every placement assigns the same status to an undecided cell.",
+      "why": "The final solution must realize one feasible placement for the clue. A status shared by every placement is therefore forced.",
+      "in_this_case": "The left 1 clue at r3c3 has 1 feasible ray placement(s); all of them confirm as loop r3c2.",
+      "images": true
+    },
+    {
+      "technique_id": "black_adjacency",
+      "title": "Black Adjacency",
+      "summary": "Confirm each undecided orthogonal neighbor of a black cell as loop.",
+      "when": "A confirmed black cell touches an undecided non-clue cell.",
+      "why": "Yajilin forbids orthogonally adjacent black cells, and every non-clue cell is either black or on the loop.",
+      "in_this_case": "r3c1 is black, so its orthogonal neighbor r3c2 cannot be black and must be on the loop.",
+      "images": true
+    },
+    {
+      "technique_id": "cell_degree",
+      "title": "Cell Degree",
+      "summary": "Use the zero-or-two loop-degree rule to decide a cell or edge.",
+      "when": "A cell's decided status or incident edges leave only one way to give it degree zero when black or clue, or degree two when on the loop.",
+      "why": "Black and clue cells have no loop edges, while every loop cell has exactly two. Any remaining value inconsistent with that degree is impossible.",
+      "in_this_case": "At r1c5, the loop degree needed case leaves 1 drawn and 1 usable unknown edge(s), forcing the solver to draw Vr1c5.",
+      "images": true
+    },
+    {
+      "technique_id": "clue_pair_consensus",
+      "title": "Clue-Pair Consensus",
+      "summary": "Subtract aligned clues and decide a unanimous cell between them.",
+      "when": "Two collinear clues point in the same direction and the downstream clue lies on the upstream ray.",
+      "why": "Subtracting the downstream count from the upstream count gives the exact number of black cells strictly between the clues. Agreement across every feasible nonadjacent placement forces the target.",
+      "in_this_case": "Subtracting the aligned clues at r1c1 and r5c1 requires exactly 1 black cell(s) between them; all 1 placement(s) mark black r3c1.",
+      "images": true
+    },
+    {
+      "technique_id": "black_dead_end",
+      "title": "Black Dead-End",
+      "summary": "Reject a black cell that would leave a forced loop neighbor stranded.",
+      "when": "Temporarily making one undecided cell black forces an orthogonal neighbor onto the loop, but that neighbor would have fewer than two usable incident edges.",
+      "why": "A loop cell must have degree two. Since the black assumption would make that impossible in one immediate step, the target must be a loop cell.",
+      "in_this_case": "If r1c4 were black, forced loop neighbor r1c5 would have only 1 usable edge(s), so r1c4 must be on the loop.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 72
+    },
+    {
+      "id": 1,
+      "frames": 94
+    }
+  ]
+}

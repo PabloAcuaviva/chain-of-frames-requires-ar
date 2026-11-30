@@ -1,0 +1,46 @@
+{
+  "game": "shakashaka",
+  "rules": {
+    "objective": "Place black half-cell triangles so that every remaining connected white area is a rectangle or square.",
+    "rules": [
+      "Each playable white cell is either left empty or filled with one black triangle occupying a corner half of the cell.",
+      "A number in a black cell gives the exact number of orthogonally adjacent playable cells containing a triangle, regardless of orientation.",
+      "Every connected component of the remaining white space must be a rectangle or square, either grid-aligned or rotated by 45 degrees."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "corner_rule_propagation",
+      "title": "Corner-Rule Propagation",
+      "summary": "Apply one direct clue, corner, relation, or cell-signature rule.",
+      "when": "A clue reaches its white-corner capacity, a local rectangle-corner rule has one unresolved point, an opposite link reaches a fixed corner, or one cell's surviving signatures agree.",
+      "why": "Each subrule is a direct consequence of the clue count, the ban on orthogonally adjacent white corners, the rectangle corner model, or the exact four-corner signatures of an empty or triangular cell.",
+      "in_this_case": "The clue saturation rule marks V(1,2) blocked.",
+      "images": true
+    },
+    {
+      "technique_id": "rectangle_span_extension",
+      "title": "Rectangle-Span Extension",
+      "summary": "Keep the corner fact shared by every local rectangle continuation.",
+      "when": "A two- or three-cell local span has multiple corner assignments that respect current clues, cell signatures, adjacency, links, and the forbidden three-white diamond.",
+      "why": "Every global solution restricts to one of those locally legal continuations. A corner status shared by all continuations is forced.",
+      "in_this_case": "All 2 continuations of the shown span mark V(2,4) white.",
+      "images": true
+    },
+    {
+      "technique_id": "corner_relation_chain",
+      "title": "Corner-Relation Chain",
+      "summary": "Record or branch through an opposite-status corner relation.",
+      "when": "All local continuations make two adjacent unresolved corners different, or the two parity assignments of an existing relation component share a consequence.",
+      "why": "The relation stores exactly the disjunction common to every branch. Composing the links leaves two parity assignments; a fact shared by both, or the surviving side after one contradiction, is forced.",
+      "in_this_case": "The 4 local continuations all make V(1,2) and V(2,2) opposite, so the link is recorded.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 48
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "game": "tapa",
+  "rules": {
+    "objective": "Shade non-clue cells to create one connected black wall matching every clue ring.",
+    "rules": [
+      "All black cells form one non-empty orthogonally connected component.",
+      "No 2x2 block may be entirely black.",
+      "Clue cells remain white.",
+      "The numbers in a clue give the lengths of the separate consecutive black runs around its neighboring ring, in any order.",
+      "A clue containing only 0 has no black neighboring cells."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "clue_ring_intersection",
+      "title": "Clue-Ring Intersection",
+      "summary": "Mark a ring cell shared by every feasible clue placement.",
+      "when": "The exact cyclic clue patterns that agree with the current black and white decisions all give one undecided neighbor the same status.",
+      "why": "Every valid completion must use one of those exact clue patterns. A status common to all of them is therefore forced.",
+      "in_this_case": "The clue 5 at r3c1 has 1 feasible ring pattern(s), all of which make r2c1 black.",
+      "images": true
+    },
+    {
+      "technique_id": "pool_avoidance",
+      "title": "Pool Avoidance",
+      "summary": "Mark the fourth cell white when a 2x2 has three blacks.",
+      "when": "Three cells of one 2x2 block are confirmed black and the fourth cell is undecided.",
+      "why": "The fourth cell cannot be black because Tapa forbids a completely black 2x2 pool.",
+      "in_this_case": "In the 2x2 block r4c1, r4c2, r5c1, r5c2, three cells are black, so r4c1 must be white.",
+      "images": true
+    },
+    {
+      "technique_id": "wall_connectivity_bridge",
+      "title": "Wall Connectivity Bridge",
+      "summary": "Blacken a cut cell needed to join confirmed wall pieces.",
+      "when": "Removing one undecided cell from the graph of possible black cells separates confirmed-black witnesses.",
+      "why": "All black cells must belong to one orthogonal wall. The cut cell must be black or those witnesses can never reconnect.",
+      "in_this_case": "Removing r1c4 separates confirmed black wall cells at r2c1, r1c3, so r1c4 must be black.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 28
+    },
+    {
+      "id": 1,
+      "frames": 29
+    }
+  ]
+}

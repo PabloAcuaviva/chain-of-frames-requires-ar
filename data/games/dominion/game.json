@@ -1,0 +1,61 @@
+{
+  "game": "dominion",
+  "rules": {
+    "objective": "Shade cells into black dominoes while partitioning the remaining white cells by their printed labels.",
+    "rules": [
+      "Every orthogonally connected black component has exactly two cells.",
+      "Labelled cells are white.",
+      "Every white region has one concrete label identity: equal labels share a region and different labels remain separate.",
+      "A ? clue is white and may share a region with any concrete label, but does not create a label identity.",
+      "Black dominoes may touch diagonally but not along another edge."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "domino_local",
+      "title": "Local domino completion",
+      "summary": "Finish a black domino or keep every black component at size two.",
+      "when": "A black cell has only one legal remaining mate, a completed black pair touches an undecided cell, or an undecided cell has no legal mate.",
+      "why": "Every black component is exactly one orthogonal pair. A lone black cell must take its only mate, cells beside a finished pair must stay white, and a cell that cannot join any legal pair cannot be black.",
+      "in_this_case": "The black cell at r1c2 has only r2c2 as a legal mate, so this cell must be black.",
+      "images": true
+    },
+    {
+      "technique_id": "different_label_separation",
+      "title": "Different-label separation",
+      "summary": "Keep differently labelled white regions apart.",
+      "when": "Whitening one undecided cell would immediately join two confirmed-white components carrying different concrete labels.",
+      "why": "One white region may contain only one concrete label identity, so the joining cell cannot be white and must be black.",
+      "in_this_case": "Whitening r1c2 would join the white components witnessed by label 45 at r1c1 and label 28 at r1c3, so r1c2 must be black.",
+      "images": true
+    },
+    {
+      "technique_id": "same_label_connectivity_cut",
+      "title": "Same-label connectivity cut",
+      "summary": "Preserve a required route between repeated copies of one label.",
+      "when": "Removing one undecided cell from the possible-white graph separates occurrences of the same concrete label.",
+      "why": "All occurrences of one label must belong to the same white region. The cut cell is therefore required to stay white.",
+      "in_this_case": "Without r1c3, the occurrences of label 7 at r1c1, r1c4 lie in separate possible-white components. Therefore r1c3 must be white.",
+      "images": true
+    },
+    {
+      "technique_id": "label_presence_connectivity_cut",
+      "title": "Label-presence connectivity cut",
+      "summary": "Keep an unlabelled white component connected to some label.",
+      "when": "Removing one undecided cell would leave a confirmed-white component unable to reach any concrete label through possible white cells.",
+      "why": "Every white region must contain a concrete label identity. The only remaining access cell is therefore white.",
+      "in_this_case": "The unlabelled white component containing r5c1 could reach no concrete label without r4c1, so r4c1 must be white.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 21
+    },
+    {
+      "id": 1,
+      "frames": 21
+    }
+  ]
+}

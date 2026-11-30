@@ -1,0 +1,71 @@
+{
+  "game": "nanro",
+  "rules": {
+    "objective": "Place numbers in the rooms to form one connected numbered group.",
+    "rules": [
+      "Each room contains a positive number k of numbered cells, and every number in that room equals k. Other cells remain empty.",
+      "Keep every given number unchanged.",
+      "All numbered cells form one orthogonally connected group across the board.",
+      "No 2\u00d72 square is entirely numbered.",
+      "Equal numbers cannot touch orthogonally across a room border. They may touch within their room.",
+      "The numbered cells inside an individual room do not have to connect within that room."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "nanro.room_count",
+      "title": "Room count",
+      "summary": "Fill a room when its exact count leaves no choice.",
+      "when": "A room has a known count, or its required and still-available cells narrow its possible counts. The count is complete, all available cells are needed, or a required cell now has a known label.",
+      "why": "Every room contains a positive number k of numbered cells, each labelled k. Required cells give a lower bound and available cells an upper bound. Reaching either bound forces the remaining occupancy; a known count fixes the label of every required cell.",
+      "in_this_case": "Room 2 consists only of r1c4. Every room must contain a number, so this cell must contain 1.",
+      "images": true
+    },
+    {
+      "technique_id": "nanro.equal_border",
+      "title": "Equal labels across a border",
+      "summary": "Exclude equal labels from touching cells in different rooms.",
+      "when": "A required numbered cell has a known label and touches another room. That room either has the same known label, or the touching cell is also required to be numbered.",
+      "why": "Equal numbers may touch within their room, but cannot touch across a room border. If both rooms use the same label, the undecided neighbor must be empty. If both touching cells are required, the other room cannot use that label.",
+      "in_this_case": "r1c5 contains 3 in Room 3. Its neighbor r1c4 belongs to Room 2, whose numbers must also be 3. A 3 at r1c4 would touch an equal number across the border, so mark r1c4 \u00d7.",
+      "images": true
+    },
+    {
+      "technique_id": "nanro.no_2x2",
+      "title": "Avoid a numbered 2\u00d72",
+      "summary": "Leave the fourth cell empty when three are required.",
+      "when": "Three cells in one 2\u00d72 square already contain numbers or are known to require numbers.",
+      "why": "No 2\u00d72 square may consist entirely of numbered cells, regardless of their labels or room boundaries. With three required numbered cells, the fourth must be empty.",
+      "in_this_case": "The top-left 2\u00d72 already has numbers at r1c1, r1c2 and r2c2. Numbering r2c1 would fill the square, so mark r2c1 \u00d7.",
+      "images": true
+    },
+    {
+      "technique_id": "nanro.room_packing",
+      "title": "Room packing",
+      "summary": "Keep what every possible arrangement in one room agrees on.",
+      "when": "A small room has limited arrangements after respecting its possible counts, required and empty cells, and the 2\u00d72 squares touching it.",
+      "why": "Every valid answer must use one of those immediate room arrangements. A cell in every arrangement is required; a cell in none is empty; a count used by no arrangement is impossible. The numbered subset within a room need not itself be connected.",
+      "in_this_case": "Room 1 contains r1c1, r1c2, r2c1 and r3c1 and must contain three 3s. r1c2 is already numbered. If r2c1 were numbered, r1c1 would complete the top-left 2\u00d72, while r3c1 would complete the 2\u00d72 directly below it, because r2c2 and r3c2 are numbered. Thus no three-cell arrangement includes r2c1. The only arrangement numbers r1c1, r1c2 and r3c1: enter 3 at r1c1 and r3c1 and mark r2c1 \u00d7.",
+      "images": true
+    },
+    {
+      "technique_id": "nanro.number_connectivity",
+      "title": "Number connectivity",
+      "summary": "Preserve the routes joining required numbered cells.",
+      "when": "A still-available cell lies on every possible route between two required numbered cells, or a possible region has no route to the required numbered group.",
+      "why": "All numbered cells must form one orthogonally connected group. Every compulsory connection cell must therefore be numbered. A region with no possible connection to that group must remain empty.",
+      "in_this_case": "Empty cells r2c2 through r5c2, r5c3 and r6c4 block the left-hand group from reaching the rest of the board below the top row. Every route from required r2c1 to numbered r1c5 passes through r1c1. Mark r1c1 \u25cf: it must be numbered, although Room 1 still allows counts 1, 2, 3 or 4.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 20
+    },
+    {
+      "id": 1,
+      "frames": 19
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "game": "shimaguni",
+  "rules": {
+    "objective": "Shade one connected island in every room.",
+    "rules": [
+      "Every room contains at least one black cell, and its black cells form one group joined along cell edges.",
+      "A number gives the exact number of black cells in its room. The numbered cell itself may be black or white.",
+      "Black cells in different rooms cannot share an edge. They may touch diagonally.",
+      "Rooms sharing a border must contain different numbers of black cells, even if their islands do not touch.",
+      "An unnumbered room has no exact size clue."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "room_count",
+      "title": "Room count",
+      "summary": "Fill the cells a room needs, or stop shading when its count is met.",
+      "when": "Compare a room's required island size with its black cells and cells still available. In an unnumbered room, at least one cell must be black.",
+      "why": "If every available cell is needed for the minimum size, each is black. If the maximum size is already black, every remaining cell is white. Otherwise the room's count would be violated.",
+      "in_this_case": "The room at R4C1 contains just that cell and is numbered 1. Its only cell must be black, so shade R4C1.",
+      "images": true
+    },
+    {
+      "technique_id": "border_exclusion",
+      "title": "Across a room border",
+      "summary": "A black cell keeps a cell across a room border white.",
+      "when": "A black cell shares a side with an unresolved cell in a different room.",
+      "why": "Islands in different rooms cannot touch along an edge. Once one endpoint of that shared edge is black, the other must be white. Diagonal neighbors and neighbors in the same room do not satisfy this condition.",
+      "in_this_case": "R4C1 is already black. R3C1 shares an edge with it across a bold room border, so R3C1 must be white. Record the cross there.",
+      "images": true
+    },
+    {
+      "technique_id": "neighbor_size_capacity",
+      "title": "Different neighboring sizes",
+      "summary": "Use the unequal sizes of neighboring islands to tighten a room's count.",
+      "when": "A neighboring room has a fixed size, either from its number or from fully decided cells. Remove that size from the target room's possible sizes and check whether all remaining cells are needed or its maximum is already reached.",
+      "why": "Rooms that share a border must contain differently sized islands, even when their black cells are far apart. Removing a fixed neighbor's size cannot remove the true answer. The remaining minimum or maximum then gives an ordinary count deduction.",
+      "in_this_case": "The unnumbered room consists of R4C1 and R4C2. It borders the room numbered 1 at R4C3, so its island cannot have size 1. Both cells are therefore needed for an island of size 2; this step shades R4C1.",
+      "images": true
+    },
+    {
+      "technique_id": "room_component_exclusion",
+      "title": "Disconnected room fragment",
+      "summary": "Discard a room fragment that cannot hold its island.",
+      "when": "Proved-white cells split a room's available cells into disconnected fragments. A fragment either misses an already black cell in that room or is too small for the required island.",
+      "why": "Each room has one nonempty connected island. Its black cells must all lie within one available fragment with enough capacity. A fragment that cannot contain the island contributes no black cells.",
+      "in_this_case": "The room numbered 2 at R1C2 has two available fragments: R2C3\u2013R3C3 and the isolated R4C4. R4C4 alone cannot hold its two-cell island, so mark R4C4 white.",
+      "images": true
+    },
+    {
+      "technique_id": "room_connectivity_bridge",
+      "title": "Required island connection",
+      "summary": "Keep a cell needed to connect an island or provide enough connected space.",
+      "when": "Look at an unresolved cell in a room's available-cell graph. Removing that vertex leaves no fragment that contains all already black cells and enough cells for the room's minimum size.",
+      "why": "A connected island that omits this cell would have to fit inside one of the remaining fragments. If none can hold the island, the cell is required. This uses a direct connection and capacity check.",
+      "in_this_case": "The room numbered 3 at R2C3 has four available cells: R2C3, R2C4, R3C4 and R4C4. Without R2C4, these split into fragments of one and two cells. Neither can hold three connected black cells, so shade R2C4.",
+      "images": true
+    },
+    {
+      "technique_id": "room_placement_consensus",
+      "title": "Island placement overlap",
+      "summary": "Use the cells shared by every possible island in one room.",
+      "when": "List all connected placements in one room that match its recorded black and white cells, its size, already black neighbors and fixed neighboring sizes. Look for a cell present in every placement or absent from every placement.",
+      "why": "The final island must be one of those placements. Their unanimous cells are therefore forced. This compares the immediate alternatives in one room; it makes no deductions inside a tentative placement.",
+      "in_this_case": "The unnumbered right-hand room has only R1C4 and R3C4\u2013R4C4 available. Its neighbor numbered 1 rules out a one-cell island. The only remaining connected placement is the pair R3C4\u2013R4C4; no placement uses R1C4. Mark R1C4 white.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 26
+    },
+    {
+      "id": 1,
+      "frames": 26
+    }
+  ]
+}

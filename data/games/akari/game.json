@@ -1,0 +1,70 @@
+{
+  "game": "akari",
+  "rules": {
+    "objective": "Place bulbs in the white cells so that every white cell is illuminated without any two bulbs shining on each other.",
+    "rules": [
+      "A bulb illuminates its own cell and every white cell it can see horizontally and vertically, stopping at a black cell or the edge of the board.",
+      "Two bulbs may not illuminate each other.",
+      "A numbered black cell must have exactly that many bulbs in its orthogonally adjacent white cells.",
+      "An unnumbered black cell blocks light but places no restriction on the number of adjacent bulbs.",
+      "Every white cell must be illuminated."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "clue_counting",
+      "title": "Clue Counting",
+      "summary": "Use a numbered black cell's exact remaining bulb count to place every remaining bulb or exclude every remaining candidate around it.",
+      "when": "For a clue, compare the number of bulbs still required with its adjacent feasible bulb cells. If none remain required, all those cells are no-bulb. If the two counts are equal, every feasible cell must contain a bulb.",
+      "why": "A numbered clue must have exactly its displayed number of adjacent bulbs. Once the remaining count is zero, another bulb would exceed the clue. When every feasible neighbor is required, omitting any one would leave the clue impossible to satisfy.",
+      "in_this_case": "The clue 1 at r3c4 still needs one bulb. Of its adjacent white cells, only r3c5 can still contain one, so r3c5 must be a bulb.",
+      "images": true
+    },
+    {
+      "technique_id": "unique_illumination",
+      "title": "Unique Illumination",
+      "summary": "Place a bulb when a still-dark white cell has exactly one feasible position capable of illuminating it.",
+      "when": "Inspect an unilluminated cell and the cells in its row and column that can see it without crossing a black cell. If only one of those positions remains a feasible bulb source, use that source.",
+      "why": "Every white cell must eventually be illuminated. If the sole remaining source were not a bulb, the target cell could never receive light, so that source is forced.",
+      "in_this_case": "The white cell r3c1 is still dark. Every other cell that could shine onto it has already been ruled out as a bulb, leaving r3c1 itself as its only possible light source. Therefore, place a bulb at r3c1.",
+      "images": true
+    },
+    {
+      "technique_id": "clue_feasibility_exclusion",
+      "title": "Clue Feasibility Exclusion",
+      "summary": "Reject a bulb candidate when placing it would make a numbered clue impossible to complete exactly.",
+      "when": "Temporarily consider one feasible bulb. Account for the candidate itself and for every other candidate it would eliminate by line of sight. If a nearby clue would then have either too many bulbs or too few remaining positions, reject the candidate.",
+      "why": "A valid solution must preserve at least one exact completion of every numbered clue. A candidate whose placement destroys all such completions cannot belong to any valid solution and is therefore a proven no-bulb cell.",
+      "in_this_case": "The clue 1 at r1c3 still needs an adjacent bulb. If r2c2 were a bulb, it would see both remaining adjacent candidates, r1c2 and r2c3, so neither could supply the bulb required by the clue. Therefore, r2c2 must be marked no-bulb.",
+      "images": true
+    },
+    {
+      "technique_id": "clue_overlap",
+      "title": "Clue Overlap",
+      "summary": "Compare overlapping numbered-clue neighborhoods and keep the cell values shared by every locally feasible assignment.",
+      "when": "Two clues share at least one feasible neighboring cell. Enumerate the local bulb assignments that satisfy both remaining clue counts simultaneously. Any cell that is always a bulb or always no-bulb across those assignments is forced.",
+      "why": "The true solution must be one of the assignments satisfying both clues. A cell with the same value in every such assignment cannot take the opposite value without violating at least one clue.",
+      "in_this_case": "The clues at r1c4 and r2c5 each still need exactly one bulb. Their only compatible joint choices are r1c5 or r2c4; either choice satisfies both clues at once. Thus r2c6 and r3c5 are unused in every valid local assignment and must be marked no-bulb.",
+      "images": true
+    },
+    {
+      "technique_id": "source_preservation",
+      "title": "Source Preservation",
+      "summary": "Reject a bulb candidate when placing it would remove every remaining source of light for another dark cell without lighting that cell itself.",
+      "when": "Consider a feasible bulb and the other bulb candidates it would eliminate by line of sight. If some still-dark cell cannot see the considered bulb and all of its own remaining sources would be eliminated, reject the considered bulb.",
+      "why": "Every white cell must remain capable of being illuminated. A placement that neither lights a target nor leaves any future source for it makes completion impossible, so that placement cannot be part of a valid solution.",
+      "in_this_case": "The dark cell r7c4 can currently be lit only from r6c4 or r7c3. If r6c3 were a bulb, its row and column would rule out both source cells, while r6c3 cannot light r7c4 diagonally. Therefore, r6c3 must be marked no-bulb.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 15
+    },
+    {
+      "id": 1,
+      "frames": 12
+    }
+  ]
+}

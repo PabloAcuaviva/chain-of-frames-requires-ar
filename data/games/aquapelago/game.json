@@ -1,0 +1,71 @@
+{
+  "game": "aquapelago",
+  "rules": {
+    "objective": "Shade cells to form diagonal islands while keeping the white sea connected.",
+    "rules": [
+      "All given black cells, including numbered cells, remain shaded.",
+      "Shaded cells cannot share an edge. They may touch diagonally.",
+      "A number gives the total size of its diagonally connected shaded component. Equal numbers may share a component; unequal numbers cannot.",
+      "A shaded component may contain no number.",
+      "All unshaded cells form one nonempty area connected through shared edges.",
+      "No 2\u00d72 block may be entirely unshaded."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "local_pattern_support",
+      "title": "Local shading pattern",
+      "summary": "Use the remaining legal patterns in a 2\u00d72 block to decide a cell.",
+      "when": "Inspect a 2\u00d72 block whose shaded or proved-unshaded cells restrict its remaining patterns.",
+      "why": "At least one cell must be shaded and shaded cells cannot share an edge. A cell with the same value in every remaining immediate pattern is forced.",
+      "in_this_case": "In the 2\u00d72 block at rows 3\u20134 and columns 2\u20133, r3c2, r4c2 and r4c3 are already known white. Leaving r3c3 white would make the entire block white. Shade r3c3.",
+      "images": true
+    },
+    {
+      "technique_id": "component_size_bound",
+      "title": "Respect diagonal component sizes",
+      "summary": "Keep a cell white when shading it would break a diagonal component's size.",
+      "when": "Inspect an undecided cell that touches one or more shaded components diagonally.",
+      "why": "Shading the cell would join all those components. The joined component cannot contain unequal numbers or exceed its common number. A completed component therefore cannot grow.",
+      "in_this_case": "The shaded 1 at r3c1 already forms a complete one-cell diagonal component. Shading r2c2 would attach a second cell to it. Mark r2c2 unshaded.",
+      "images": true
+    },
+    {
+      "technique_id": "component_single_exit",
+      "title": "Grow through the only exit",
+      "summary": "Extend an incomplete numbered component through its only available diagonal exit.",
+      "when": "A numbered diagonal component is still too small and has only one undecided cell on its diagonal boundary.",
+      "why": "The component must acquire more cells. Every extension starts across its boundary, so its only available exit must be shaded.",
+      "in_this_case": "The 2 at r1c1 needs one more shaded cell. Its only diagonal neighbor is r2c2, so shade r2c2 to complete this component.",
+      "images": true
+    },
+    {
+      "technique_id": "white_connectivity_bridge",
+      "title": "Keep white space connected",
+      "summary": "Keep a cell white when it is the only connection between known white cells.",
+      "when": "Two proved-unshaded cells can connect through the remaining nonshaded space only via one undecided cell.",
+      "why": "All white cells must remain orthogonally connected. That connecting cell must remain unshaded because every path between the two white witnesses uses it.",
+      "in_this_case": "The bottom-right cell r7c7 is known white. Its left neighbor r7c6 is shaded, leaving r6c7 as its only route to the rest of the white area, including r1c4. Mark r6c7 unshaded.",
+      "images": true
+    },
+    {
+      "technique_id": "component_capacity",
+      "title": "Reserve enough diagonal space",
+      "summary": "Shade a connection needed to leave enough room for a numbered component.",
+      "when": "A numbered component needs more diagonal space than it can reach without a particular undecided cell.",
+      "why": "The cells reachable without that connection give an upper bound on the component's size. If the bound is below its number, the connecting cell is required. If all reachable cells exactly fill the quota, each is required.",
+      "in_this_case": "The 6 at r5c7 needs a six-cell diagonal component. Without r5c5, it could reach only r5c7, r6c6 and r6c8: three cells, too few. Shade r5c5 to preserve access to enough diagonal space.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 41
+    },
+    {
+      "id": 1,
+      "frames": 42
+    }
+  ]
+}

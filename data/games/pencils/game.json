@@ -1,0 +1,70 @@
+{
+  "game": "pencils",
+  "rules": {
+    "objective": "Cover the board with pencils: each has a straight body, one tip and an equally long lead.",
+    "rules": [
+      "Each body is a horizontal or vertical rectangle one cell wide. Its tip occupies the adjacent cell beyond one end and points away from the body.",
+      "Every cell belongs to exactly one body, tip or lead. Pencils cannot overlap.",
+      "A number lies in a body and gives its length in cells. A body may have no number or several matching numbers. Given tips must be preserved.",
+      "From each tip, draw one orthogonal lead without branches, loops or crossings. The lead visits exactly as many cells as the body; do not count the tip. It may turn immediately after the tip.",
+      "Draw the body boundaries, every tip and every lead. Bodies may touch; leads from different pencils do not join."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "pencils.body_completion",
+      "title": "Complete a body",
+      "summary": "Finish a straight body whose geometry is fixed.",
+      "when": "A known body cell or tip has only one remaining straight body geometry. Several tip alternatives may remain; draw only what they share.",
+      "why": "Every valid pencil must use a legal straight body at this anchor. If all remaining alternatives use the same body cells, its perimeter is fixed. A tip is fixed only when all alternatives also agree on its position and direction.",
+      "in_this_case": "The right-pointing tip at r1c2 has its body to the left. The board ends after r1c1, so this body is exactly one cell long. Three sides are already drawn; close its lower side between r1c1 and r2c1.",
+      "images": true
+    },
+    {
+      "technique_id": "pencils.lead_continuation",
+      "title": "Continue or finish a lead",
+      "summary": "Use the drawn length and local connections to extend a lead or rule out an edge.",
+      "when": "A tip or lead cell has a forced connection, a lead has reached its body length, or an edge would branch, make a loop, or join two tips.",
+      "why": "A lead is one simple path attached to exactly one tip. It uses as many cells as the body, excluding the tip. These degree and length constraints force the only continuation or forbid any extra connection after the required length is reached.",
+      "in_this_case": "The body at r1c3 has length 1. Its tip at r1c2 already connects to the one lead cell r1c1, so this lead is complete. Mark an X between r1c1 and r2c1: extending downward would also join the separate tip at r2c1. The native drawing stays the same; the X records the excluded connection.",
+      "images": true
+    },
+    {
+      "technique_id": "pencils.body_common_support",
+      "title": "Keep shared body support",
+      "summary": "Keep facts shared by all immediate body alternatives, and remove unsupported cell roles.",
+      "when": "A body or tip still has several legal straight placements that share a mark, or a cell has no remaining support for one of its possible roles.",
+      "why": "One immediate legal alternative must hold. A fact shared by every alternative is therefore true. A cell cannot be a body or tip if no legal placement supports that role; a lead cell must have at least one possible lead connection. Include unnumbered pencils when checking these alternatives.",
+      "in_this_case": "At r1c1, the board edge rules out a body above or to the left, and r2c1 is already a tip. A proposed tip with its body to the right would have to send its lead downward into that other tip. There is no legal tip placement here. Record BL: r1c1 may still be body or lead, but cannot be a tip.",
+      "images": true
+    },
+    {
+      "technique_id": "pencils.lead_capacity",
+      "title": "Leave enough room for a lead",
+      "summary": "Force a connection when the remaining lead cannot fit on one side.",
+      "when": "A lead needs more cells than it can reach without using a particular connecting cell or edge, or the reachable space has exactly the required capacity.",
+      "why": "Even allowing every currently possible connection gives an upper bound on usable space. If one side contains too few cells for the required lead length, the real lead must cross the connecting cell or edge. If the entire reachable space is exactly large enough, every cell in it is lead.",
+      "in_this_case": "The tip at r2c1 belongs to the length-2 body below it, so it needs two lead cells. The upper route offers only r1c1: the boundary below r1c2 and the existing body support leave no onward route there. The lead must instead cross from r2c1 to r2c2, where it can continue toward r3c2. Draw that first connection.",
+      "images": true
+    },
+    {
+      "technique_id": "pencils.closed_area_balance",
+      "title": "Balance a closed area",
+      "summary": "Count whole pencils to restrict body lengths and cell roles.",
+      "when": "A region cannot exchange any body, tip, or lead cells with the rest of the board. Compare its area with the possible sizes of all known and additional hidden pencils.",
+      "why": "A pencil with body length k occupies 2k+1 cells: k body cells, one tip, and k lead cells. A closed region must be a sum of these odd sizes, each at least 3. Keep only immediate body alternatives compatible with the area, including the possibility of hidden pencils.",
+      "in_this_case": "The board has 16 cells and four known tips. Five pencils would occupy an odd number of cells, and six need at least 18, so there are exactly four. Their body lengths sum to 6. The tips at r2c2 and r3c1 each have length 1; r4c3 can have length 1 or 2. The body below r1c4 must therefore have length at least 2, making r3c4 a body cell. With no hidden pencil left to place, r1c1 and r1c2 cannot be body or tip cells, so both are lead cells.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 19
+    },
+    {
+      "id": 1,
+      "frames": 20
+    }
+  ]
+}

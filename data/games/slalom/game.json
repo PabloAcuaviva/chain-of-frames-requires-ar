@@ -1,0 +1,60 @@
+{
+  "game": "slalom",
+  "rules": {
+    "objective": "Draw one loop through the start and every gate.",
+    "rules": [
+      "The loop runs horizontally or vertically through white cell centres. It cannot branch, cross itself, revisit a cell or enter a black cell. Ordinary white cells may remain unused.",
+      "Cross every dashed gate exactly once, perpendicularly. Do not turn on a gate, run along it or touch it elsewhere.",
+      "The open numbered circle is the start. Its number gives the total gate count.",
+      "A number on a black cell gives the crossing order of its associated gate in one direction from the start. A clue arrow identifies the gate, not the direction of travel. Unnumbered gates still count."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "slalom.local_support",
+      "title": "Local line and gate support",
+      "summary": "Use agreement among the legal arrangements at one cell or one gate.",
+      "when": "Only a few local arrangements remain after applying the fixed geometry and recorded edges. A gate with one crossing cell is an immediate example.",
+      "why": "A visited cell has degree two; an ordinary cell may also be unused. Each gate has exactly one perpendicular crossing. An edge present in every legal local arrangement is drawn; one absent from all is excluded.",
+      "in_this_case": "The vertical gate at r1c2 occupies one cell, so the loop must pass horizontally through it. Draw r1c1\u2013r1c2. The other half of this required crossing is recorded in a later step.",
+      "images": true
+    },
+    {
+      "technique_id": "slalom.premature_loop",
+      "title": "Keep one complete loop",
+      "summary": "Keep a path open until it can include every required visit.",
+      "when": "One undecided edge would join the endpoints of the same drawn path, while the start, a gate or another drawn path remains outside.",
+      "why": "Closing the cycle uses both incident edges at every visited cell. Connecting omitted work later would require a branch or a repeated cell.",
+      "in_this_case": "The path r2c2\u2013r1c2\u2013r1c3\u2013r2c3 already passes through the start. Joining r2c2 to r2c3 would close a four-cell loop and leave all three gates and the lower drawn path outside. Exclude r2c2\u2013r2c3.",
+      "images": true
+    },
+    {
+      "technique_id": "slalom.cut_support",
+      "title": "Enter and leave a region",
+      "summary": "Use the even number of crossings of a region boundary.",
+      "when": "A complete region boundary has one undecided crossing, or only two possible crossings with mandatory loop visits on both sides.",
+      "why": "A closed loop enters a region as often as it leaves. The crossing count is even. If both sides must be visited, at least two crossings are needed.",
+      "in_this_case": "Consider rows 1\u20133 and columns 1\u20133. Three boundary crossings are already drawn: r1c3\u2013r1c4, r3c3\u2013r3c4 and r3c1\u2013r4c1. The only remaining crossing is r3c3\u2013r4c3. Draw it to make four crossings.",
+      "images": true
+    },
+    {
+      "technique_id": "slalom.path_order",
+      "title": "Respect gate order on a path",
+      "summary": "Reject a join whose established gate sequence cannot fit the numbered order.",
+      "when": "One undecided edge directly joins existing path pieces. List the gates on those pieces in both directions, treating the start as the boundary between the last and first ranks.",
+      "why": "Consecutive gates along a fixed path occupy consecutive ordinals. The numbered gates reserve their ranks. If neither direction and no ordinal offset can fit the joined sequence, that connecting edge is impossible.",
+      "in_this_case": "Joining r3c1 to r4c1 would put all six gates on one uninterrupted path that does not pass through the start. The gate marked 6 would be fourth in one direction and third in the other. It must be last, so exclude r3c1\u2013r4c1.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 46
+    },
+    {
+      "id": 1,
+      "frames": 50
+    }
+  ]
+}

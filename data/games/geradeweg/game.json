@@ -1,0 +1,68 @@
+{
+  "game": "geradeweg",
+  "rules": {
+    "objective": "Draw one nonempty loop through orthogonally adjacent cell centres, visiting every numbered cell.",
+    "rules": [
+      "The loop cannot branch, cross itself, or revisit a cell. Unnumbered cells may be unused.",
+      "Each maximal straight run touching a numbered cell has exactly that many edges, not cells.",
+      "At a numbered turn, both incident straight runs have the indicated length."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "cell_shape_consensus",
+      "title": "Local cell shapes",
+      "summary": "Decide an edge shared by every remaining local cell shape.",
+      "when": "The cell has only a few possible incident shapes after applying the boundary, existing edge decisions, and adjacent unequal clues. Numbered cells must be visited; a 1 must turn.",
+      "why": "An unnumbered cell is unused or has exactly two loop edges. A numbered cell has exactly two. Any edge included in all remaining shapes is drawn; any edge absent from all of them is excluded.",
+      "in_this_case": "The 2 at r4c1 and the adjacent 1 at r4c2 cannot lie on the same straight run. Exclude r4c1\u2013r4c2. At the left boundary, the 2 can then use only the vertical pair of edges.",
+      "images": true
+    },
+    {
+      "technique_id": "clue_run_consensus",
+      "title": "Numbered run support",
+      "summary": "Use the exact lengths of the runs touching one clue.",
+      "when": "List the straight or turning arrangements for one numbered cell, including a turn at each far end. Retain those compatible with the board and recorded edges.",
+      "why": "Every valid loop must realize one of these arrangements. The number counts edges, and at a numbered turn it fixes both runs. Agreement among all remaining arrangements therefore fixes an edge.",
+      "in_this_case": "The 4 at r5c4 lies on the bottom row. There is not enough horizontal space for a length-4 arm of a numbered turn, and the clue cannot sit inside a vertical run at this boundary. Its only arrangement is the four-edge straight run from r5c1 to r5c5, so draw r5c1\u2013r5c2.",
+      "images": true
+    },
+    {
+      "technique_id": "premature_loop_prevention",
+      "title": "Avoid premature closure",
+      "summary": "Keep a path open until it can visit all required cells.",
+      "when": "One unknown edge joins the ends of an already drawn path while a numbered cell or other drawn edge remains outside that path.",
+      "why": "Closing the path would use both incident edges at every cell of the resulting cycle. Connecting omitted work would then require a branch, which is forbidden.",
+      "in_this_case": "The three drawn edges from r3c3 through r4c3 and r4c4 to r3c4 form one path. Joining r3c3 to r3c4 would close a small loop while required loop work at r3c2 remains outside. Exclude r3c3\u2013r3c4.",
+      "images": true
+    },
+    {
+      "technique_id": "loop_bridge_exclusion",
+      "title": "Exclude a single connection",
+      "summary": "Exclude the only possible connection across a boundary.",
+      "when": "Among all edges not yet excluded, one edge is the sole connection between two regions.",
+      "why": "A cycle must return across any boundary it crosses. With only one available edge there is no separate route back, so that edge cannot belong to the loop.",
+      "in_this_case": "Consider the lower-right four cells: r4c4, r4c5, r5c4, and r5c5. Three edges across their boundary are already excluded. The only remaining connection is r3c5\u2013r4c5. A loop could enter but could not return by another edge, so exclude this connection.",
+      "images": true
+    },
+    {
+      "technique_id": "loop_cut_consensus",
+      "title": "Even crossings and two exits",
+      "summary": "Use even crossing counts or the last two exits.",
+      "when": "A region boundary has one unknown crossing, or has only two possible crossings with required loop cells on both sides.",
+      "why": "Every closed loop crosses a complete region boundary an even number of times. One unknown crossing is fixed by parity. If required cells lie on both sides and only two crossings remain possible, both must be used.",
+      "in_this_case": "Consider the four-cell region r3c2, r3c3, r4c2, and r4c3. Known loop cells r3c2 and r2c3 lie on opposite sides. All boundary edges except r4c1\u2013r4c2 and r2c3\u2013r3c3 are excluded, so the loop must use both. This step draws r4c1\u2013r4c2.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 39
+    },
+    {
+      "id": 1,
+      "frames": 41
+    }
+  ]
+}

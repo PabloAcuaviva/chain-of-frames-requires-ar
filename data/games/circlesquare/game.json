@@ -1,0 +1,51 @@
+{
+  "game": "circlesquare",
+  "rules": {
+    "objective": "Color every cell black or white so black stays connected and each white component is a filled square.",
+    "rules": [
+      "Every black circle stays black and every white circle stays white.",
+      "All black cells form one nonempty orthogonally connected component.",
+      "No 2\u00d72 window may be entirely black.",
+      "Every maximal orthogonally connected white component is a completely filled axis-aligned square."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "avoid_black_2x2",
+      "title": "Avoid a black 2\u00d72",
+      "summary": "Make the fourth cell white when three cells are black.",
+      "when": "A 2\u00d72 window has three decided black cells and one undecided cell.",
+      "why": "An all-black 2\u00d72 is forbidden, so the remaining cell cannot be black and must be white.",
+      "in_this_case": "In {r1c1, r1c2, r2c1, r2c2}, three cells are black, so mark r2c1 white.",
+      "images": true
+    },
+    {
+      "technique_id": "white_square_domain_consensus",
+      "title": "White-square domain consensus",
+      "summary": "Use what every feasible completion of a white square agrees on.",
+      "when": "A current white component has a finite set of containing filled-square placements consistent with all decided cells.",
+      "why": "Every cell shared by all placements must be white. A cell on every placement's outer boundary must be black so the maximal white component remains exactly a filled square.",
+      "in_this_case": "The white component {r1c1} has 1 feasible square placement; r1c2 lies on the outer boundary of every feasible containing square, so mark it black.",
+      "images": true
+    },
+    {
+      "technique_id": "black_connectivity_bridge",
+      "title": "Black-connectivity bridge",
+      "summary": "Shade the only cell that can join decided black regions.",
+      "when": "Removing one undecided cell from the black-or-undecided graph separates decided black witnesses into multiple components.",
+      "why": "All black cells must finish connected. The separating cell must therefore be black.",
+      "in_this_case": "Without r3c5, decided black witnesses {r1c1, r3c4} lie in 2 separated possible-black components, so mark r3c5 black.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 15
+    },
+    {
+      "id": 1,
+      "frames": 15
+    }
+  ]
+}

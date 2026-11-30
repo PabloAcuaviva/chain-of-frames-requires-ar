@@ -1,0 +1,87 @@
+{
+  "game": "castle",
+  "rules": {
+    "objective": "Draw one nonempty simple loop through centers of orthogonally adjacent ordinary cells.",
+    "rules": [
+      "The loop cannot branch, cross itself, revisit a cell, leave the board, or pass through a bordered clue cell.",
+      "A white clue lies inside the loop; a black clue lies outside.",
+      "A neutral gray clue may lie on either side of the loop.",
+      "A numbered arrow gives the exact number of parallel unit loop segments from that clue toward the board edge."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "arrow_ray_consensus",
+      "title": "Arrow Ray Consensus",
+      "summary": "Finish an arrow's exact segment budget.",
+      "when": "A numbered arrow has no loop segments left to place, or every remaining ray edge is needed to reach its count.",
+      "why": "The clue gives an exact total along its full ray. Once the deficit is zero, all remaining candidates are excluded; when the deficit equals their number, all are loop edges.",
+      "in_this_case": "The left arrow at r3c7 needs 1 segment(s). With a deficit of 1 across 1 remaining candidate(s), draw Hr3c3.",
+      "images": true
+    },
+    {
+      "technique_id": "cell_shape_consensus",
+      "title": "Cell Shape Consensus",
+      "summary": "Decide an edge shared by every remaining local cell shape.",
+      "when": "An ordinary cell's decided incident edges leave a set of admissible unused or degree-two shapes.",
+      "why": "Every ordinary cell is either outside the loop or has exactly two loop edges. Agreement across all surviving shapes forces the edge.",
+      "in_this_case": "At r2c1, the surviving shapes are unused; they all agree to exclude Hr2c1.",
+      "images": true
+    },
+    {
+      "technique_id": "premature_loop_prevention",
+      "title": "Premature Loop Prevention",
+      "summary": "Do not close the path before every public rule is satisfied.",
+      "when": "One undecided edge joins the endpoints of a positive path, but the resulting cycle would leave line work or a clue rule unsatisfied.",
+      "why": "Castle Wall has one closed loop. Once a proper cycle closes, it cannot reconnect to omitted work without branching.",
+      "in_this_case": "Drawing Hr5c1 would close the path while drawn edge Hr3c3 remains outside, so exclude it.",
+      "images": true
+    },
+    {
+      "technique_id": "color_parity_consensus",
+      "title": "Color Parity Consensus",
+      "summary": "Finish a clue-to-exterior or clue-pair crossing equation.",
+      "when": "Exactly one edge remains unknown on a canonical crossing scan whose required parity is set by white/black clue classes.",
+      "why": "Crossing a simple loop toggles inside and outside. Equal classes need even parity and opposite classes need odd parity.",
+      "in_this_case": "The crossing equation for r5c3 requires odd parity. With one crossing undecided, draw Vr4c2.",
+      "images": true
+    },
+    {
+      "technique_id": "ray_intersection_consensus",
+      "title": "Ray Intersection Consensus",
+      "summary": "Combine two meeting arrow budgets and their shared cells.",
+      "when": "Exactly two numbered rays overlap or meet at ordinary cells, and every immediate assignment satisfying both counts agrees on an edge.",
+      "why": "The final loop must realize one joint ray assignment compatible with the unused-or-degree-two shape of every shared cell.",
+      "in_this_case": "All 1 immediate joint assignment(s) for the rays from r2c6 and r3c3 agree to exclude Hr2c2.",
+      "images": true
+    },
+    {
+      "technique_id": "loop_bridge_exclusion",
+      "title": "Loop Bridge Exclusion",
+      "summary": "Exclude a bridge from the remaining possible-edge graph.",
+      "when": "Removing one undecided edge disconnects the conservative graph of all edges that could still belong to the loop.",
+      "why": "No bridge belongs to a cycle: using it would give the loop no second route back across the same cut.",
+      "in_this_case": "Hr2c1 is the sole possible crossing between regions of 1 and 28 cells. A cycle cannot use a bridge, so exclude it.",
+      "images": true
+    },
+    {
+      "technique_id": "loop_cut_pair_consensus",
+      "title": "Loop Cut-Pair Consensus",
+      "summary": "Draw both edges when they are the only possible cut crossings.",
+      "when": "Positive loop witnesses lie on both sides of a cut whose complete remaining boundary contains exactly two possible edges.",
+      "why": "A cycle crosses every cut an even number of times. It must connect the witnessed work, so both of the only two crossings are required.",
+      "in_this_case": "Only two possible edges connect positive loop work at r1c3 and r1c4; the loop must cross the cut twice, so draw Vr2c6.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 39
+    },
+    {
+      "id": 1,
+      "frames": 36
+    }
+  ]
+}

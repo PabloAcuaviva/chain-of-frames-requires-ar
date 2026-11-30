@@ -1,0 +1,70 @@
+{
+  "game": "evolmino",
+  "rules": {
+    "objective": "Mark cells so each block belongs to one arrow and block shapes grow by one cell along that arrow.",
+    "rules": [
+      "Orthogonally connected marked cells form blocks.",
+      "Every block contains exactly one marked cell on an arrow.",
+      "Every arrow passes through at least two distinct blocks.",
+      "Along an arrow from tail to tip, each later block is the previous oriented shape plus exactly one cell; rotation and reflection are not allowed.",
+      "Black square outlines are fixed clues; thick blue outlines are placed squares; vermillion \u00d7 marks are reasoning-only exclusions."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "anchor_ownership_exclusion",
+      "title": "Keep one arrow square per block",
+      "summary": "Exclude a cell that would merge two arrow-owned blocks.",
+      "when": "Inspect an undecided cell touching arrow-owned square components.",
+      "why": "Selecting it cannot join two arrow squares into one block, so the cell is not a square.",
+      "in_this_case": "Selecting r1c1 would put 2 arrow squares in one block. Mark r1c1 not square.",
+      "images": true
+    },
+    {
+      "technique_id": "sealed_block_evolution",
+      "title": "Grow or shrink a sealed block",
+      "summary": "Use a completed block to constrain its neighboring evolved block.",
+      "when": "Use a completed block and its next or previous known arrow anchor.",
+      "why": "The neighboring block is the same oriented shape with exactly one cell added or removed. Facts shared by every placement are forced.",
+      "in_this_case": "The sealed block has 1 supported forward evolution placements. They agree on r2c1. Select r2c1.",
+      "images": true
+    },
+    {
+      "technique_id": "arrow_anchor_support",
+      "title": "Compare possible arrow anchors",
+      "summary": "Keep only arrow positions supported by every admissible anchor set.",
+      "when": "Compare the immediately possible sets of square positions along one arrow.",
+      "why": "Each arrow needs at least two separate blocks. A position used by every possible anchor set is square; one used by none is not square.",
+      "in_this_case": "The arrow has 1 immediately admissible anchor sets. They agree on r1c3. Select r1c3.",
+      "images": true
+    },
+    {
+      "technique_id": "two_sided_evolution_support",
+      "title": "Match a block from both sides",
+      "summary": "Constrain a middle block simultaneously from its predecessor and successor.",
+      "when": "Use sealed blocks on both sides of one partially known middle block.",
+      "why": "The middle must be one cell larger than its predecessor and one cell smaller than its successor, without rotation or reflection.",
+      "in_this_case": "The sealed blocks on both sides leave 1 middle-block placements. They agree on r3c2. Select r3c2.",
+      "images": true
+    },
+    {
+      "technique_id": "arrow_chain_embedding",
+      "title": "Compare complete one-arrow chains",
+      "summary": "Apply facts shared by every complete supported chain for one arrow.",
+      "when": "Compare every complete block chain supported by one arrow.",
+      "why": "The enumeration stays on this arrow and applies only cells shared by all complete orientation-preserving chains.",
+      "in_this_case": "All 1 complete chains supported by this arrow agree on r1c4. Select r1c4.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 11
+    },
+    {
+      "id": 1,
+      "frames": 15
+    }
+  ]
+}

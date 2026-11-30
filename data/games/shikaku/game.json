@@ -1,0 +1,50 @@
+{
+  "game": "shikaku",
+  "rules": {
+    "objective": "Partition the entire grid into rectangles that match the numbered clues.",
+    "rules": [
+      "Every cell belongs to exactly one axis-aligned rectangular region.",
+      "Each rectangle contains exactly one clue.",
+      "The clue equals the area of its rectangle."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "sole_rectangle_candidate",
+      "title": "Sole Rectangle Candidate",
+      "summary": "Commit the complete rectangle when a clue has exactly one viable placement.",
+      "when": "Enumerate the in-bounds rectangles with the clue's area that contain that clue, contain no other clue, and respect every known open and boundary edge. Apply this technique when only one remains.",
+      "why": "Every clue belongs to exactly one rectangle whose area equals the clue. If only one rectangle is still viable, all of its interior adjacencies are open and every edge around its perimeter is a boundary.",
+      "in_this_case": "The clue 2 at r2c1 has only one remaining area-2 rectangle: the vertical pair r2c1\u2013r3c1. Those two cells must therefore belong to the same rectangle, so their shared edge is open.",
+      "images": true
+    },
+    {
+      "technique_id": "candidate_cell_intersection",
+      "title": "Candidate Cell Intersection",
+      "summary": "Join cells that occur together in every viable rectangle for one clue.",
+      "when": "A clue has several viable rectangles, but their cell sets share a common connected portion. Prove open every still-unknown adjacency wholly inside that shared portion.",
+      "why": "Whichever candidate rectangle becomes the solution, every cell in the intersection belongs to that clue's region. Adjacent shared cells therefore cannot be separated by a region boundary.",
+      "in_this_case": "The clue 6 at r4c3 still has three possible rectangles. Although their outer shapes differ, every one contains both r4c3 and r5c3. Those cells must be in the clue's final rectangle in every case, so the edge between them is open.",
+      "images": true
+    },
+    {
+      "technique_id": "sole_cell_owner",
+      "title": "Sole Cell Owner",
+      "summary": "Use a cell that can belong to only one clue to narrow that clue's rectangles and prove their shared interior.",
+      "when": "A non-clue cell is covered by viable rectangles from exactly one clue. Keep that owner's candidates that include the target cell, intersect them, and open any still-unknown adjacency inside the intersection.",
+      "why": "Every board cell must belong to one clue rectangle. If only one clue can own the target, its final rectangle must be among the candidates covering that target, so their common cells are forced into the same region.",
+      "in_this_case": "The cell r3c7 must belong to some clue rectangle, and the clue at r4c7 is the only clue whose remaining rectangles can cover it. After restricting that clue to the four rectangles that include r3c7, all four also include r4c7. Therefore, r3c7 and r4c7 share a rectangle and the edge between them is open.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 23
+    },
+    {
+      "id": 1,
+      "frames": 26
+    }
+  ]
+}

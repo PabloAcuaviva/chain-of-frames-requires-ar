@@ -1,0 +1,69 @@
+{
+  "game": "hitori",
+  "rules": {
+    "objective": "Shade repeated numbers so that the remaining unshaded grid satisfies all Hitori constraints.",
+    "rules": [
+      "An unshaded number may not appear more than once in any row.",
+      "An unshaded number may not appear more than once in any column.",
+      "Shaded cells may not share an orthogonal edge.",
+      "All unshaded cells must form one orthogonally connected area."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "sandwich_white",
+      "title": "Sandwich White",
+      "summary": "Keep the middle cell white when equal values flank it.",
+      "when": "An unknown cell lies directly between two equal-valued cells in one row or column.",
+      "why": "At least one equal flank must be shaded to remove their duplicate. If the middle cell were also shaded, it would touch that shaded flank, which Hitori forbids.",
+      "in_this_case": "r1c5 and r3c5 both contain 5 with r2c5 directly between them. At least one flank must be shaded, so r2c5 must remain white to prevent adjacent shades.",
+      "images": true
+    },
+    {
+      "technique_id": "confirmed_duplicate_shade",
+      "title": "Confirmed Duplicate Shade",
+      "summary": "Shade an undecided duplicate of a cell already known white.",
+      "when": "A confirmed-white cell and an unknown cell show the same value in one row or column.",
+      "why": "The confirmed-white value must remain visible. Leaving its equal peer white would repeat that value in the same row or column, so the peer must be shaded.",
+      "in_this_case": "r2c5 is confirmed white and r1c5 is another 2 in the same column. To avoid two visible 2s, shade r1c5.",
+      "images": true
+    },
+    {
+      "technique_id": "sole_unshaded_neighbor_white",
+      "title": "Sole Unshaded Neighbor White",
+      "summary": "Keep the only available neighbor of a confirmed-white cell white.",
+      "when": "A confirmed-white cell has exactly one orthogonal neighbor that is not already shaded or confirmed white, and every other neighbor is shaded.",
+      "why": "Every white cell must join the single connected white component. If its last available neighboring cell were shaded, the confirmed-white focal cell would be isolated.",
+      "in_this_case": "r4c1 is confirmed white and its other neighbors (r4c2, r5c1) are shaded. r3c1 is its only remaining connection, so r3c1 must remain white.",
+      "images": true
+    },
+    {
+      "technique_id": "connectivity_bridge_white",
+      "title": "Connectivity Bridge White",
+      "summary": "Keep a bridge cell white when shading it would split known whites.",
+      "when": "Removing one unknown cell from the possible-white graph separates confirmed-white witnesses into at least two components.",
+      "why": "All unshaded cells must form one connected component. The candidate cannot be shaded when doing so would make the confirmed-white witnesses impossible to reconnect.",
+      "in_this_case": "If r3c1 were shaded, the possible-white graph would split into 2 components separating confirmed-white witnesses r1c2, r4c1. Keep r3c1 white to preserve connectivity.",
+      "images": true
+    },
+    {
+      "technique_id": "adjacent_pair_outlier_shade",
+      "title": "Adjacent Pair Outlier Shade",
+      "summary": "Shade a third matching value outside an adjacent equal pair.",
+      "when": "Two adjacent cells have the same value and another unknown cell has that value elsewhere in their row or column.",
+      "why": "Adjacent cells cannot both be shaded, so at least one cell in the pair must remain white. The third matching cell therefore cannot also remain white.",
+      "in_this_case": "r2c5 and r2c6 are adjacent 8s, while r2c3 is a third 8 in the same row. One member of the pair must remain white, so shade r2c3.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 32
+    },
+    {
+      "id": 1,
+      "frames": 29
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "game": "heyawake",
+  "rules": {
+    "objective": "Shade cells so that the room clues, white-cell connectivity, and shading restrictions are all satisfied.",
+    "rules": [
+      "Two orthogonally adjacent cells may not both be shaded.",
+      "All unshaded cells must form one orthogonally connected area.",
+      "A numbered room must contain exactly that many shaded cells.",
+      "A straight horizontal or vertical run of unshaded cells may not pass through three or more rooms."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "shaded_neighbor_white",
+      "title": "Shaded Neighbor Is White",
+      "summary": "Mark every orthogonal neighbor of a shaded cell unshaded.",
+      "when": "A confirmed shaded cell shares an edge with an undecided target cell.",
+      "why": "Heyawake forbids orthogonally adjacent shaded cells, so the target must be unshaded.",
+      "in_this_case": "r1c1 is shaded and shares an edge with r1c2, so r1c2 must be unshaded.",
+      "images": true
+    },
+    {
+      "technique_id": "room_pattern_consensus",
+      "title": "Room-Pattern Consensus",
+      "summary": "Keep the status shared by every complete feasible room pattern.",
+      "when": "A numbered room has at most 4,096 candidate shade assignments and every assignment satisfying its clue, current marks, and shade nonadjacency gives one undecided cell the same status.",
+      "why": "Every valid completion must use one of the completely enumerated room patterns, so their shared cell status is forced.",
+      "in_this_case": "Room 17 has clue 1 and 1 complete feasible pattern(s); every pattern makes r5c2 shaded.",
+      "images": true
+    },
+    {
+      "technique_id": "corridor_single_blocker",
+      "title": "Single Corridor Blocker",
+      "summary": "Shade the sole undecided cell in a minimal three-room corridor.",
+      "when": "A straight minimal segment crossing two room boundaries is already unshaded except for one undecided cell.",
+      "why": "Leaving the final cell unshaded would create a continuous white run through three rooms, which Heyawake forbids.",
+      "in_this_case": "The column segment through rooms 4\u20136\u20137 is already unshaded except at r1c5, so r1c5 must be shaded.",
+      "images": true
+    },
+    {
+      "technique_id": "white_connectivity_bridge",
+      "title": "White Connectivity Bridge",
+      "summary": "Keep an articulation cell white when it joins white witnesses.",
+      "when": "Removing one undecided target from the graph of cells that may still be white separates at least two confirmed-white witnesses.",
+      "why": "All unshaded cells must remain orthogonally connected. Shading the target would permanently separate those witnesses.",
+      "in_this_case": "Removing r4c6 separates confirmed unshaded witnesses at r1c1, r4c1, so r4c6 must remain unshaded.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 65
+    },
+    {
+      "id": 1,
+      "frames": 65
+    }
+  ]
+}

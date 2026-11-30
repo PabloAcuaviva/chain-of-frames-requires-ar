@@ -1,0 +1,60 @@
+{
+  "game": "lits",
+  "rules": {
+    "objective": "Shade one valid tetromino in every region while making all shaded cells a single connected shape.",
+    "rules": [
+      "Every outlined region contains exactly four orthogonally connected shaded cells.",
+      "All shaded cells on the board must form one orthogonally connected component.",
+      "No 2x2 block may be entirely shaded.",
+      "Tetrominoes in different regions that touch across an edge may not have the same shape, even after rotation or reflection."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "room_placement_consensus",
+      "title": "Room Placement Consensus",
+      "summary": "Commit a cell shared by all feasible tetromino placements.",
+      "when": "Every L, I, T, or S placement still compatible with one region's native decisions gives an undecided cell the same status.",
+      "why": "The region must use exactly one of those placements, so a value shared by all of them is forced.",
+      "in_this_case": "Region 1 has 1 feasible placement(s), with r1c1 supported by 1 of them, so it is shaded.",
+      "images": true
+    },
+    {
+      "technique_id": "pool_avoidance",
+      "title": "Pool Avoidance",
+      "summary": "Unshade the fourth cell when a 2x2 has three shaded cells.",
+      "when": "Three cells of one 2x2 window are confirmed shaded and the fourth cell is undecided.",
+      "why": "The fourth cell cannot be shaded because LITS forbids a completely shaded 2x2 block.",
+      "in_this_case": "In the 2x2 window r1c4, r1c5, r2c4, r2c5, three cells are shaded, so r2c4 must be unshaded.",
+      "images": true
+    },
+    {
+      "technique_id": "same_shape_placement_consensus",
+      "title": "Same-Shape Placement Consensus",
+      "summary": "Reject placements that would touch an equal completed shape.",
+      "when": "A neighboring region has a completed tetromino, and removing only touching placements of that same shape makes the target region agree.",
+      "why": "Orthogonally touching regions cannot use the same tetromino shape; any value shared by the remaining placements is forced.",
+      "in_this_case": "The completed L in region 5 rejects 1 touching same-shape placement(s) from region 1; all 1 remaining placements make r2c1 shaded.",
+      "images": true
+    },
+    {
+      "technique_id": "shaded_connectivity_bridge",
+      "title": "Shaded Connectivity Bridge",
+      "summary": "Shade a cut cell needed to join confirmed wall pieces.",
+      "when": "Removing one undecided cell from the graph of possible shaded cells separates already shaded witnesses.",
+      "why": "All shaded cells must form one orthogonal network. The cut cell must be shaded or those witnesses can never reconnect.",
+      "in_this_case": "Removing r6c3 separates confirmed shaded cells at r1c1, r4c1, so r6c3 must be shaded.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 37
+    },
+    {
+      "id": 1,
+      "frames": 37
+    }
+  ]
+}

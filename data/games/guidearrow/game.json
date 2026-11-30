@@ -1,0 +1,78 @@
+{
+  "game": "guidearrow",
+  "rules": {
+    "objective": "Shade cells so the white cells form a tree rooted at the star and every arrow points from its cell to its parent.",
+    "rules": [
+      "Orthogonally adjacent cells cannot both be black.",
+      "The star and every arrow or question-mark clue are white.",
+      "All white cells form one orthogonally connected acyclic graph.",
+      "Each arrow points to the adjacent parent on the unique white path toward the star."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "arrow_target_white",
+      "title": "Arrow target",
+      "summary": "Keep the cell directly indicated by an arrow white.",
+      "when": "A directional clue points into an undecided adjacent cell.",
+      "why": "The arrow names that adjacent cell as its parent in the rooted white tree, so the target belongs to the tree and must be white.",
+      "in_this_case": "The arrow at r2c6 points directly to r1c6, so that parent cell must be white.",
+      "images": true
+    },
+    {
+      "technique_id": "black_neighbor_white",
+      "title": "Black-cell boundary",
+      "summary": "Keep every orthogonal neighbor of black cell white.",
+      "when": "A confirmed black cell touches an undecided cell orthogonally.",
+      "why": "Two black cells may not share an edge, so every still-undecided orthogonal neighbor is forced white.",
+      "in_this_case": "The black cell at r1c4 touches r2c4, so the no-adjacent-black rule forces the target white.",
+      "images": true
+    },
+    {
+      "technique_id": "white_cycle_avoidance",
+      "title": "White-cycle avoidance",
+      "summary": "Shade a cell that would close a confirmed-white cycle.",
+      "when": "An undecided cell touches two cells already joined inside the same confirmed-white component.",
+      "why": "Whitening the cell would add a second route between the two witnesses. The white graph must be a tree, so the cell is black.",
+      "in_this_case": "The white cells at r1c2 and r2c3 already have a confirmed path. Whitening r1c3 would close a cycle, so it is black.",
+      "images": true
+    },
+    {
+      "technique_id": "white_component_exit",
+      "title": "Sole component exit",
+      "summary": "Use the only remaining exit from a white component.",
+      "when": "A confirmed-white component has white cells elsewhere on the board and exactly one undecided boundary cell.",
+      "why": "All white cells must connect. Shading the sole boundary would isolate the component, so that boundary cell is white.",
+      "in_this_case": "The component containing r1c2 must connect to the outside white cell at r1c4, and r2c4 is its only undecided exit. It is white.",
+      "images": true
+    },
+    {
+      "technique_id": "white_connectivity_cut",
+      "title": "White-connectivity cut",
+      "summary": "Keep an articulation joining confirmed-white witnesses.",
+      "when": "Removing one undecided cell from the possible-white graph separates confirmed-white cells into at least two components.",
+      "why": "The final white tree must contain all confirmed-white cells in one component, so their separating articulation is white.",
+      "in_this_case": "Without r2c8, the confirmed-white witnesses at r1c2, r1c6 lie on separate possible-white sides. The cut cell is white.",
+      "images": true
+    },
+    {
+      "technique_id": "arrow_parent_path_cut",
+      "title": "Arrow-parent path cut",
+      "summary": "Preserve a source-free route from an arrow parent to the star.",
+      "when": "After removing the arrow source, an undecided cell is the only possible connection from the indicated parent to the star.",
+      "why": "The source is a child of the indicated parent, so the parent's unique route toward the star cannot return through the source. The separating cell must therefore be white.",
+      "in_this_case": "For the arrow at r5c3, parent r5c2 must reach the star without returning through the arrow source. That source-free route requires r5c1, so the cut cell is white.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 27
+    },
+    {
+      "id": 1,
+      "frames": 27
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "game": "nagenawa",
+  "rules": {
+    "objective": "Draw one or more rectangular loops along the lines joining adjacent cell centres.",
+    "rules": [
+      "Every loop must have four right-angle corners and horizontal or vertical sides.",
+      "Loops may be disjoint, nested, or cross straight through one another. They cannot share edges or touch at a corner.",
+      "A number gives the total cells visited in its outlined room. Count a crossing cell once, even when two loops use it.",
+      "An unnumbered room has no visit quota. Cells may remain unused."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "local_support",
+      "title": "Count and line completion",
+      "summary": "Complete an exact room count or a locally forced line shape.",
+      "when": "A room has no visits left, every undecided cell is needed, or all line shapes compatible with one cell's recorded facts agree on a result.",
+      "why": "A clue counts distinct visited cells. At a cell, a finished answer uses no arms, two arms, or four straight-through crossing arms. A fact common to all permitted local alternatives must hold.",
+      "in_this_case": "The single-cell room at r2c3 has clue 1. Its only cell must be visited, so mark r2c3 with a hollow circle. The route through it is still undecided.",
+      "images": true
+    },
+    {
+      "technique_id": "room_edge_capacity",
+      "title": "Room edge capacity",
+      "summary": "Exclude an edge that would use too many remaining room visits.",
+      "when": "An undecided edge has more as-yet-unvisited endpoints in a numbered room than that room's remaining visit quota.",
+      "why": "Drawing an edge visits both endpoints. Each new distinct cell in the room consumes one visit, so an edge whose immediate contribution exceeds the remaining quota is impossible.",
+      "in_this_case": "The room with clue 2 already has a known visit at r3c1, leaving one visit. Drawing the edge r3c2\u2013r3c3 would add two distinct cells in that room. Exclude that edge; neither endpoint is individually ruled out.",
+      "images": true
+    },
+    {
+      "technique_id": "rectangle_support",
+      "title": "Rectangle support",
+      "summary": "Use an edge shared by every possible rectangle through a required anchor.",
+      "when": "A known visited cell or drawn edge has only a few compatible rectangular perimeters after respecting recorded exclusions, corner arms and room-count upper bounds.",
+      "why": "Every loop is a rectangle. The actual loop through the anchor must be among these perimeters, so any edge they all contain is required. No choice is assumed, and other rectangles may coexist elsewhere.",
+      "in_this_case": "The required cell r1c3 belongs to one of three remaining rectangles: r1c1\u2013r2c3, r1c1\u2013r3c4, or r1c1\u2013r4c3 (opposite corners). Each contains the top edge r1c2\u2013r1c3, so draw that edge without choosing a rectangle.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 32
+    },
+    {
+      "id": 1,
+      "frames": 34
+    }
+  ]
+}

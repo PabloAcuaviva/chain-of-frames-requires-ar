@@ -1,0 +1,50 @@
+{
+  "game": "creek",
+  "rules": {
+    "objective": "Shade cells to satisfy the vertex numbers and leave one connected white region.",
+    "rules": [
+      "Each numbered vertex touches exactly that many black cells. Only in-board incident cells count.",
+      "All remaining white cells form one nonempty orthogonally connected region.",
+      "Unnumbered vertices impose no count. Black cells may touch and may form 2\u00d72 blocks."
+    ]
+  },
+  "techniques": [
+    {
+      "technique_id": "creek.clue_completion",
+      "title": "Complete a vertex count",
+      "summary": "Fill the remaining black quota, or mark the remaining neighbors white.",
+      "when": "A numbered vertex has reached its black count, or needs every still-undecided neighbor to reach it.",
+      "why": "The given number is exact. Once its black quota is filled, every other incident cell is white; if the quota equals the number of undecided neighbors, all those neighbors are black.",
+      "in_this_case": "The corner clue 1 at v1,1 touches only r1c1. Its one required black cell must therefore be r1c1.",
+      "images": true
+    },
+    {
+      "technique_id": "creek.clue_overlap",
+      "title": "Compare overlapping clues",
+      "summary": "Use shared cells to compare two exact counts.",
+      "when": "Two numbered vertices share undecided cells, and the feasible shared black count forces all cells in a shared or exclusive group to one color.",
+      "why": "Both clue equations must hold. Subtract the feasible shared black count from each residual. A group with zero black cells is white; a group whose black count equals its size is entirely black.",
+      "in_this_case": "Clue 1 at v2,4 already has white r1c4 and r2c4, so exactly one of its other two neighbors, r1c3 and r2c3, is black. Clue 3 at v2,3 shares those two cells and needs three black neighbors in total. Its other two neighbors, r1c2 and r2c2, must both be black.",
+      "images": true
+    },
+    {
+      "technique_id": "creek.white_connectivity",
+      "title": "Preserve white connectivity",
+      "summary": "Keep required white cells connected, and shade unreachable regions.",
+      "when": "Known-white cells must share one orthogonal white region. An undecided cell lies on every possible connection between two of them, or an undecided region has no possible route to the required white region.",
+      "why": "Any final white region must include every confirmed-white cell. Every compulsory connection cell is therefore white. A separate possible-white component with no route to those cells cannot contain a final white cell.",
+      "in_this_case": "r1c5 is confirmed white. Its lower neighbor r2c5 is black, so its only possible exit is through r1c4. To connect r1c5 to confirmed-white r1c1 and the rest of the white region, mark r1c4 with a white dot.",
+      "images": true
+    }
+  ],
+  "instances": [
+    {
+      "id": 0,
+      "frames": 7
+    },
+    {
+      "id": 1,
+      "frames": 7
+    }
+  ]
+}
